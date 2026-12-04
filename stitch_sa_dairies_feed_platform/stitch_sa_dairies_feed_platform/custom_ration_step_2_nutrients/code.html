@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"tertiary-fixed-dim":"#93ccff","on-secondary-fixed-variant":"#604100","surface-container-high":"#dee8ff","on-secondary-fixed":"#281900","on-error":"#ffffff","on-background":"#111c2d","primary-fixed-dim":"#99d2be","secondary-fixed":"#ffdeae","inverse-surface":"#263143","on-primary-fixed-variant":"#145041","on-error-container":"#93000a","primary":"#00362a","surface-dim":"#cfdaf2","inverse-on-surface":"#ecf1ff","primary-container":"#124e3f","on-tertiary-fixed-variant":"#004b73","surface-container-highest":"#d8e3fb","on-secondary-container":"#6f4b00","on-tertiary":"#ffffff","on-primary-fixed":"#002018","on-tertiary-fixed":"#001d31","surface-tint":"#306858","surface":"#f9f9ff","surface-container-low":"#f0f3ff","surface-container-lowest":"#ffffff","on-secondary":"#ffffff","surface-variant":"#d8e3fb","secondary-container":"#fdba45","on-primary-container":"#86beab","error":"#ba1a1a","surface-container":"#e7eeff","secondary-fixed-dim":"#fdba45","tertiary":"#00324f","tertiary-fixed":"#cce5ff","background":"#f9f9ff","secondary":"#7f5700","on-primary":"#ffffff","inverse-primary":"#99d2be","on-surface-variant":"#404945","on-surface":"#111c2d","error-container":"#ffdad6","outline-variant":"#bfc9c3","surface-bright":"#f9f9ff","outline":"#707975","primary-fixed":"#b4efda","on-tertiary-container":"#60baff","tertiary-container":"#004971"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter-mobile":"0.75rem","space-lg":"1.5rem","space-xl":"2rem","space-md":"1rem","space-xs":"0.25rem","margin":"1.25rem","space-sm":"0.5rem","gutter":"1rem","margin-mobile":"1rem"},"fontFamily":{"body-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"metric-display":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"]},"fontSize":{"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"metric-display":["28px",{"lineHeight":"32px","letterSpacing":"-0.03em","fontWeight":"800"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg-mobile":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}}</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Go back" class="w-12 h-12 -ml-space-sm flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low active:bg-surface-container transition-colors shrink-0" onclick="history.back()" type="button"><span class="material-symbols-outlined">arrow_back</span></button><h1 class="font-headline-md text-headline-md text-on-surface truncate">Custom Ration Formulator</h1></div><div class="flex items-center gap-space-sm shrink-0"><button class="min-h-[44px] px-space-sm flex items-center justify-center rounded-lg font-label-lg text-label-lg text-primary hover:bg-surface-container-low active:bg-surface-container transition-colors whitespace-nowrap" type="button">Save Draft</button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full px-margin-mobile pt-16 pb-safe bg-surface flex-1"><div class="flex flex-col w-full pb-28">
+<div class="bg-surface-container-low rounded-2xl p-space-md mb-space-lg">
+<div class="flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-label-md text-label-md text-primary truncate">1. Base Mix</span>
+</div>
+<div class="h-0.5 flex-1 bg-primary rounded-full mx-space-xs"></div>
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="font-label-sm text-label-sm">2</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface truncate">Nutrients</span>
+</div>
+<div class="h-0.5 flex-1 bg-surface-container-high rounded-full mx-space-xs"></div>
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="font-label-sm text-label-sm">3</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Assay</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">science</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Macronutrient Targets</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low px-space-sm py-space-xs rounded-full">DM Basis</span>
+</div>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Crude Protein (CP)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">High-yield lactation target</div>
+</div>
+<span class="font-label-lg text-label-lg bg-primary-fixed text-on-primary-fixed px-space-sm py-space-xs rounded-lg shrink-0 tabular-nums" id="val-cp">24.5%</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" id="slider-cp" max="28" min="16" step="0.5" type="range" value="24.5"/>
+<div class="flex justify-between mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">16%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">22%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">28%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Net Energy / TDN</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Total digestible nutrients</div>
+</div>
+<span class="font-label-lg text-label-lg bg-secondary-fixed text-on-secondary-fixed px-space-sm py-space-xs rounded-lg shrink-0 tabular-nums" id="val-tdn">82.0%</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-secondary" id="slider-tdn" max="88" min="65" step="0.5" type="range" value="82.0"/>
+<div class="flex justify-between mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">65%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">76%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">88%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Bypass Fat</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Rumen-inert energy density</div>
+</div>
+<span class="font-label-lg text-label-lg bg-secondary-fixed text-on-secondary-fixed px-space-sm py-space-xs rounded-lg shrink-0 tabular-nums" id="val-fat">4.5%</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-secondary" id="slider-fat" max="8" min="1" step="0.5" type="range" value="4.5"/>
+<div class="flex justify-between mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">1%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4.5%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">8%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">NDF Fiber</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Neutral detergent fiber</div>
+</div>
+<span class="font-label-lg text-label-lg bg-primary-fixed text-on-primary-fixed px-space-sm py-space-xs rounded-lg shrink-0 tabular-nums" id="val-ndf">28.0%</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary" id="slider-ndf" max="38" min="20" step="0.5" type="range" value="28.0"/>
+<div class="flex justify-between mt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">20%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">29%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">38%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">medication_liquid</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Therapeutic &amp; Mineral Additives</h2>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Live Yeast Probiotics</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Rumen pH stabilization · <span class="text-primary font-label-md text-label-md">+$18/MT</span></div>
+</div>
+<button aria-checked="true" class="additive-toggle w-12 h-7 rounded-full bg-primary p-1 transition-colors flex items-center justify-end shrink-0" data-cost="18" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary shadow-sm transition-transform"></span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Rumen-Protected Methionine</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Milk protein synthesis · <span class="text-primary font-label-md text-label-md">+$32/MT</span></div>
+</div>
+<button aria-checked="true" class="additive-toggle w-12 h-7 rounded-full bg-primary p-1 transition-colors flex items-center justify-end shrink-0" data-cost="32" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary shadow-sm transition-transform"></span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Biotin Hoof Complex</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Keratin &amp; claw integrity · <span class="text-on-surface-variant font-label-md text-label-md">+$14/MT</span></div>
+</div>
+<button aria-checked="false" class="additive-toggle w-12 h-7 rounded-full bg-surface-container-high p-1 transition-colors flex items-center justify-start shrink-0" data-cost="14" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm transition-transform"></span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Mycotoxin Binder</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Silage toxin sequestration · <span class="text-primary font-label-md text-label-md">+$12/MT</span></div>
+</div>
+<button aria-checked="true" class="additive-toggle w-12 h-7 rounded-full bg-primary p-1 transition-colors flex items-center justify-end shrink-0" data-cost="12" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary shadow-sm transition-transform"></span>
+</button>
+</div>
+</div>
+<div class="fixed bottom-0 inset-x-0 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(17,28,45,0.08)] px-margin-mobile py-space-sm pb-safe z-40">
+<div class="flex items-center justify-between gap-space-md">
+<div class="min-w-0">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Est. Formula Cost</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary tabular-nums" id="total-cost">$542.00 <span class="font-body-sm text-body-sm text-on-surface-variant">/ MT</span></div>
+</div>
+<button class="min-h-[48px] px-space-md rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-space-xs shadow-sm active:bg-primary-container transition-colors shrink-0" type="button">
+<span>Next: Lab Assay &amp; Review</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const sliders = [
+      { input: 'slider-cp', display: 'val-cp' },
+      { input: 'slider-tdn', display: 'val-tdn' },
+      { input: 'slider-fat', display: 'val-fat' },
+      { input: 'slider-ndf', display: 'val-ndf' }
+    ];
+
+    sliders.forEach(({ input, display }) => {
+      const el = document.getElementById(input);
+      const out = document.getElementById(display);
+      if (el && out) {
+        el.addEventListener('input', () => {
+          out.textContent = parseFloat(el.value).toFixed(1) + '%';
+        });
+      }
+    });
+
+    const baseCost = 480;
+    const totalEl = document.getElementById('total-cost');
+    const toggles = document.querySelectorAll('.additive-toggle');
+
+    function updateTotal() {
+      let additives = 0;
+      toggles.forEach((btn) => {
+        if (btn.getAttribute('aria-checked') === 'true') {
+          additives += parseFloat(btn.getAttribute('data-cost') || '0');
+        }
+      });
+      const total = (baseCost + additives).toFixed(2);
+      totalEl.innerHTML = '$' + total + ' <span class="font-body-sm text-body-sm text-on-surface-variant">/ MT</span>';
+    }
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const next = !isChecked;
+        btn.setAttribute('aria-checked', String(next));
+        const knob = btn.querySelector('span');
+        if (next) {
+          btn.classList.remove('bg-surface-container-high', 'justify-start');
+          btn.classList.add('bg-primary', 'justify-end');
+          knob.classList.remove('bg-surface-container-lowest');
+          knob.classList.add('bg-on-primary');
+        } else {
+          btn.classList.remove('bg-primary', 'justify-end');
+          btn.classList.add('bg-surface-container-high', 'justify-start');
+          knob.classList.remove('bg-on-primary');
+          knob.classList.add('bg-surface-container-lowest');
+        }
+        updateTotal();
+      });
+    });
+  })();
+</script></main></body></html>

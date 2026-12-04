@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "outline-variant": "#bfc9c3",
+          "surface-dim": "#cfdaf2",
+          "tertiary-fixed-dim": "#93ccff",
+          "tertiary-fixed": "#cce5ff",
+          "surface-container-lowest": "#ffffff",
+          "surface-variant": "#d8e3fb",
+          "primary-container": "#124e3f",
+          "on-tertiary-fixed": "#001d31",
+          "tertiary": "#00324f",
+          "on-surface": "#111c2d",
+          "on-primary": "#ffffff",
+          "primary-fixed": "#b4efda",
+          "surface-container-low": "#f0f3ff",
+          "on-secondary": "#ffffff",
+          "on-tertiary-fixed-variant": "#004b73",
+          "on-background": "#111c2d",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+          "inverse-surface": "#263143",
+          "surface-tint": "#306858",
+          "primary-fixed-dim": "#99d2be",
+          "on-surface-variant": "#404945",
+          "secondary": "#7f5700",
+          "on-primary-container": "#86beab",
+          "error": "#ba1a1a",
+          "on-secondary-fixed": "#281900",
+          "surface-container-high": "#dee8ff",
+          "surface-container": "#e7eeff",
+          "surface-bright": "#f9f9ff",
+          "primary": "#00362a",
+          "surface": "#f9f9ff",
+          "outline": "#707975",
+          "tertiary-container": "#004971",
+          "secondary-fixed-dim": "#fdba45",
+          "secondary-fixed": "#ffdeae",
+          "on-tertiary": "#ffffff",
+          "on-tertiary-container": "#60baff",
+          "on-secondary-fixed-variant": "#604100",
+          "on-error": "#ffffff",
+          "on-primary-fixed": "#002018",
+          "surface-container-highest": "#d8e3fb",
+          "secondary-container": "#fdba45",
+          "inverse-primary": "#99d2be",
+          "on-primary-fixed-variant": "#145041",
+          "background": "#f9f9ff",
+          "on-secondary-container": "#6f4b00",
+          "inverse-on-surface": "#ecf1ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter": "1rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-xl": "2rem",
+          "gutter-mobile": "0.75rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "margin": "1.25rem",
+          "space-xs": "0.25rem"
+        },
+        "fontFamily": {
+          "body-md": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "metric-display": ["Plus Jakarta Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"],
+          "headline-xl": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "headline-xl-mobile": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"],
+          "label-md": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "metric-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+          "headline-lg-mobile": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+          "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "headline-md": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-lg": ["14px", {"lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "headline-xl-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}]
+        }
+      }
+    }
+  }</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md min-w-max"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">precision_manufacturing</span></div><div><span class="font-label-lg text-label-lg text-primary block leading-tight tracking-tight">SA Dairies &amp; Feed Mill</span><span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase block">Dispatch OS</span></div></div><div class="h-6 w-[1px] bg-surface-container-highest mx-space-xs"></div><div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span class="font-label-sm text-label-sm text-primary font-bold">Active Milling Ops</span><span class="text-outline-variant font-body-sm text-body-sm">•</span><span class="font-label-sm text-label-sm text-on-surface-variant">4 Bays Online</span></div></div><div class="flex-1 max-w-md mx-space-md hidden xl:block"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span><input class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest text-on-surface font-body-sm text-body-sm rounded-xl border border-outline-variant/60 focus:outline-none focus:ring-2 focus:ring-primary-container transition-all placeholder:text-outline" placeholder="Search tankers, batch tickets, silos, CoAs..." type="text"/></div></div><div class="flex items-center gap-space-sm"><button class="inline-flex items-center gap-space-xs h-10 px-space-md rounded-xl bg-error-container text-on-error-container font-label-md text-label-md hover:bg-error hover:text-on-error transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">warning</span><span class="hidden md:inline">Emergency Mill Reroute</span></button><button class="inline-flex items-center gap-space-xs h-10 px-space-md rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Create Dispatch</span></button><div class="h-6 w-[1px] bg-surface-container-highest mx-space-xs"></div><button aria-label="Alerts" class="relative w-10 h-10 rounded-xl bg-surface-container-low text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary"></span></button><div class="flex items-center gap-space-xs pl-space-xs"><div class="text-right hidden lg:block"><span class="block font-label-sm text-label-sm text-on-surface leading-tight font-bold">Marcus Vance</span><span class="block font-label-sm text-label-sm text-on-surface-variant leading-tight">Shift Lead • Station A</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex flex-col justify-between overflow-y-auto"><div class="p-space-md flex flex-col gap-space-md"><div class="px-space-sm"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Logistics &amp; Plant Telemetry</span></div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-bold shadow-sm"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl transition-colors bg-primary-container text-on-primary font-bold shadow-sm" data-path="overview-command" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Overview Command</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="fleet-tankers" href="#"><span class="material-symbols-outlined text-[20px]">local_shipping</span><span>Fleet &amp; Tankers</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="batch-queues-bays" href="#"><span class="material-symbols-outlined text-[20px]">warehouse</span><span>Batch Queues &amp; Bays</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="silo-telemetry" href="#"><span class="material-symbols-outlined text-[20px]">propane_tank</span><span>Silo Telemetry</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="gate-route-geofencing" href="#"><span class="material-symbols-outlined text-[20px]">share_location</span><span>Gate &amp; Route Geofencing</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="lab-assays-coa" href="#"><span class="material-symbols-outlined text-[20px]">biotech</span><span>Lab Assays &amp; CoA</span></a></nav><div class="h-[1px] bg-surface-container-highest my-space-xs"></div><div><span class="px-space-sm font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-2">Mill Operations</span><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-bold shadow-sm"><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ration-formulations" href="#"><span class="material-symbols-outlined text-[20px]">science</span><span>Ration Formulations</span></a><a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-xl font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dispatch-history-manifests" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Dispatch Manifests</span></a></nav></div></div><div class="p-space-md border-t border-surface-container-highest"><div class="bg-surface-container-lowest p-space-sm rounded-xl border border-outline-variant/50 flex flex-col gap-1"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">Silo Bulk Fill</span><span class="font-label-sm text-label-sm font-bold text-primary">88.4%</span></div><div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden"><div class="bg-primary-container h-full w-[88.4%]"></div></div><span class="font-label-sm text-label-sm text-outline">780T / 882T Stored</span></div></div></aside><div class="pl-72"><main class="w-full pt-16 min-h-screen bg-background"><div class="flex flex-col w-full">
+<!-- Command Header & Operational Subtitle Ribbon -->
+<div class="w-full px-gutter py-space-md flex flex-col gap-space-sm bg-surface-container-low/40">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-3 h-8 bg-primary rounded-full"></div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Mill Dispatch &amp; Fleet Logistics Command</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wider">Telemetry Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Facility #02 North Silo Terminal • Active Shift: Shift Alpha (Lead: Marcus Vance) • 14 Active Farm Deliveries Today
+          </p>
+</div>
+</div>
+<!-- Quick Action Group -->
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-space-xs h-10 px-space-md rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md" id="broadcastFleetBtn" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">campaign</span>
+<span>Fleet Comms (Ch 4)</span>
+</button>
+<button class="inline-flex items-center gap-space-xs h-10 px-space-md rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md" id="refreshFeedBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Sync NFC Gates</span>
+</button>
+<button class="inline-flex items-center gap-space-xs h-10 px-space-md rounded-xl bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>Quick Dispatch Ticket</span>
+</button>
+</div>
+</div>
+<!-- 4 High-Density Key Operational Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-sm mt-space-xs">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden group">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Active Fleet Dispatches</span>
+<span class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-primary">8</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Tankers En-Route</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">4 Pneumatic Bulk • 4 Flatbed Freight</p>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between bg-surface-container-low px-2 py-1 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant">On-Time Index</span>
+<span class="font-label-sm text-label-sm font-bold text-primary">98.4% Nominal</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Mill Throughput Today</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-on-surface">142.5</span>
+<span class="font-body-md text-body-md text-outline font-semibold">/ 180 MT Target</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mt-2">
+<div class="bg-primary h-full rounded-full" style="width: 79.1%"></div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>LactoPlus 22% • MegaCalf</span>
+<span class="font-bold text-primary">79.1% Dispatched</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Batch Bays Active</span>
+<span class="w-8 h-8 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-secondary">3</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Active Loading / 4</span>
+</div>
+<div class="grid grid-cols-4 gap-1 mt-2">
+<div class="h-1.5 rounded-full bg-primary" title="Bay 01: Tanker #04 Loading"></div>
+<div class="h-1.5 rounded-full bg-primary" title="Bay 02: Flaking Batch CR-9042"></div>
+<div class="h-1.5 rounded-full bg-secondary-container" title="Bay 03: NIR Lab Hold"></div>
+<div class="h-1.5 rounded-full bg-surface-container-high" title="Bay 04: Standby / Cleanout"></div>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Bay 03: NIR Lab Check</span>
+<span class="text-error font-semibold">1 On Hold</span>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Silo Farm Gate Status</span>
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">sensors</span>
+</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-metric-display text-metric-display text-tertiary">12</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Armed Geofences</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">2 Tankers within 5-mile approach</p>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between bg-surface-container-low px-2 py-1 rounded-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Coupling NFC Sync</span>
+<span class="font-label-sm text-label-sm font-bold text-primary">100% Handshake</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Command Deck Grid (Left 65% / Right 35%) -->
+<div class="w-full px-gutter py-space-md grid grid-cols-1 xl:grid-cols-12 gap-space-md items-start">
+<!-- LEFT MAIN PANEL: Fleet Telemetry & Radar (8 Cols on XL) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md min-w-0">
+<!-- Interactive Fleet Telemetry Table / Board -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden flex flex-col">
+<!-- Top Board Filter Header -->
+<div class="p-space-md flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low/30">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">commute</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">Fleet Telemetry &amp; Active Dispatches</span>
+<span class="font-label-sm text-label-sm text-outline block">Auto-polling GPS updates • 15s interval</span>
+</div>
+</div>
+<!-- Segmented Filter Tabs -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container font-label-sm text-label-sm" id="dispatchFilters">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary font-bold shadow-xs transition-all" data-filter="all" type="button">All (14)</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-filter="transit" type="button">In-Transit (5)</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-filter="bay" type="button">Loading (3)</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-all" data-filter="delivered" type="button">Returning (4)</button>
+<button class="px-3 py-1.5 rounded-lg text-error hover:bg-error-container/40 transition-all font-semibold" data-filter="exception" type="button">Exceptions (2)</button>
+</div>
+</div>
+<!-- Dispatches Detailed Cards List -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Dispatch Card 1: EN-ROUTE (Highland Pastures) -->
+<div class="rounded-xl p-space-md bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-lg text-label-lg font-bold text-primary tracking-tight">DISP-9821</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-primary-fixed text-on-primary-fixed font-bold uppercase">En-Route (52 mph)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Scania R500 Tanker #04 (Pneumatic Bulk)</span>
+<span class="text-outline-variant font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">verified_user</span> Driver: Dave K. (Verified)
+                </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline">ETA: 2:30 PM (14 mi away)</span>
+</div>
+</div>
+<!-- Route & Ration Info Strip -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm p-space-sm bg-surface-container-lowest rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Destination &amp; Silo</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Highland Pastures Dairy (#408)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Target: Silo #2 (East Barn Bulk Storz)</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Ration Payload</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">18 MT LactoPlus 22%</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">CP 22.4%</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">TDN 78.5%</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Batch #LP-4089</span>
+</div>
+</div>
+<div class="flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Telematics &amp; Beacon</span>
+<div class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">sensors</span>
+<span>Beacon #4412 Proximity Ready (Hwy 104 Exit 44B)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<button class="px-2.5 py-1 rounded-md bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">my_location</span> Track
+                  </button>
+<button class="px-2.5 py-1 rounded-md bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">cell_tower</span> Direct Radio
+                  </button>
+<button class="px-2.5 py-1 rounded-md bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">verified</span> CoA Sheet
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Dispatch Card 2: LOADING BAY (SunnyValley) -->
+<div class="rounded-xl p-space-md bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-lg text-label-lg font-bold text-primary tracking-tight">DISP-9842</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-secondary-fixed text-on-secondary-fixed font-bold uppercase">Loading Bay #02 (78%)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Volvo FH16 Tanker #08 (Pneumatic Blower)</span>
+<span class="text-outline-variant font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-primary">verified_user</span> Driver: Rick M.
+                </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Est. Departure: 3:15 PM</span>
+</div>
+</div>
+<!-- Loading Progress + Payload -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm p-space-sm bg-surface-container-lowest rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Destination &amp; Target</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">SunnyValley Farm (#312)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Silo #1 Calf Starter Unit</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Ration Payload &amp; Purity</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">12 MT High-Yield Lactation (#CR-9042)</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">NIR Grade A (99.4%)</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">Pelletized</span>
+</div>
+</div>
+<div class="flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">Auger Transfer Rate</span>
+<span class="font-bold text-primary">18.5 MT/hr</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mt-1">
+<button class="px-2.5 py-1 rounded-md bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">pause_circle</span> Halt Auger
+                  </button>
+<button class="px-2.5 py-1 rounded-md bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">biotech</span> View NIR Assay
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Dispatch Card 3: DELIVERED & RETURNING (GreenMeadow) -->
+<div class="rounded-xl p-space-md bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-lg text-label-lg font-bold text-primary tracking-tight">DISP-9790</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-surface-container-high text-on-surface font-bold uppercase">Delivered &amp; Returning</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Freightliner M2 Flatbed Crane #11</span>
+<span class="text-outline-variant font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Driver: Sarah L.</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary font-semibold">POD Signed: J. Miller (11:45 AM)</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm p-space-sm bg-surface-container-lowest rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Destination Completed</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">GreenMeadow Organics (#219)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Warehouse Bay 3 Unload</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Manifest Delivered</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">40x 50kg Calf Starter + 10 Mineral Licks</span>
+<span class="font-body-sm text-body-sm text-outline block">Total: 2.0 MT Palletized Flatbed Cargo</span>
+</div>
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1 rounded-md bg-surface-container-high hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">receipt_long</span> Digital Manifest
+                </button>
+<button class="px-2.5 py-1 rounded-md bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Archived
+                </button>
+</div>
+</div>
+</div>
+<!-- Dispatch Card 4: GEOFENCE ARRIVAL / NFC SYNC (Blackwood Dairy) -->
+<div class="rounded-xl p-space-md bg-surface-container-low/40 hover:bg-surface-container-low transition-colors flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-lg text-label-lg font-bold text-primary tracking-tight">DISP-9850</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md bg-primary-fixed text-on-primary-fixed font-bold uppercase animate-pulse">Geofence Arrival</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">DAF XF Bulk Tanker #02</span>
+<span class="text-outline-variant font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Driver: Tom B.</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-bold">NFC Handshake Syncing...</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm p-space-sm bg-surface-container-lowest rounded-lg">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Destination &amp; Silo</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Blackwood Dairy Herd (#104)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Silo #4 High-Protein Buffer</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Bulk Cargo</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">24 MT Steam-Flaked Corn &amp; Soy 48%</span>
+<span class="font-label-sm text-label-sm text-outline block">Batch #SF-8812 • Pre-Assayed</span>
+</div>
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1 rounded-md bg-primary text-on-primary hover:bg-primary-container font-label-sm text-label-sm font-semibold transition-colors flex items-center gap-1 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[14px]">lock_open</span> Remote Silo Unlock
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Interactive Map / Regional Dairy Corridor Radar Panel -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">map</span>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">Regional Dairy Logistics Corridor</span>
+<span class="font-label-sm text-label-sm text-outline block">Hwy 104 • County Rd 12 • Farm Geofence Hubs</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 4 In-Transit
+            </span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm px-2 py-1 rounded bg-surface-container text-on-surface">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 2 Approaching Gate
+            </span>
+</div>
+</div>
+<!-- Stylized SVG Corridor Radar Simulation -->
+<div class="relative w-full h-80 bg-surface-container-low rounded-xl overflow-hidden p-space-sm flex flex-col justify-between">
+<!-- Background Grid & Highway Vector Lines -->
+<svg class="absolute inset-0 w-full h-full text-outline-variant/30" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="radarGrid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#radarGrid)" height="100%" width="100%"></rect>
+<!-- Hwy 104 Main Arterial Route -->
+<path d="M 50 280 C 180 250, 320 290, 480 180 C 600 90, 750 110, 920 60" fill="none" opacity="0.6" stroke="#124E3F" stroke-dasharray="8 4" stroke-width="5"></path>
+<!-- County Rd 12 Branch -->
+<path d="M 480 180 C 520 240, 620 260, 720 280" fill="none" opacity="0.8" stroke="#D99B26" stroke-dasharray="4 4" stroke-width="3.5"></path>
+<!-- Highland Access Loop -->
+<circle cx="720" cy="90" fill="#124E3F" fill-opacity="0.08" r="45" stroke="#124E3F" stroke-dasharray="2 2" stroke-width="1.5"></circle>
+<!-- Blackwood Geofence Ring -->
+<circle cx="720" cy="280" fill="#D99B26" fill-opacity="0.1" r="40" stroke="#D99B26" stroke-dasharray="3 3" stroke-width="1.5"></circle>
+</svg>
+<!-- Mill Terminal Central Hub Marker (Bottom Left) -->
+<div class="absolute bottom-6 left-10 z-10 bg-primary text-on-primary px-3 py-1.5 rounded-lg shadow-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">factory</span>
+<div>
+<span class="font-label-sm text-label-sm font-bold block leading-none">SA Mill Terminal #02</span>
+<span class="font-label-sm text-label-sm opacity-80 text-[10px]">Dispatch Central</span>
+</div>
+</div>
+<!-- Geofence 1: Highland Pastures Dairy -->
+<div class="absolute top-10 right-36 z-10 bg-surface-container-lowest px-2.5 py-1 rounded-lg shadow-sm border border-outline-variant/50">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Highland Pastures Dairy (#408)</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary block">Beacon #4412 ARMED (14 mi)</span>
+</div>
+<!-- Geofence 2: Blackwood Dairy Herd -->
+<div class="absolute bottom-10 right-28 z-10 bg-surface-container-lowest px-2.5 py-1 rounded-lg shadow-sm border border-outline-variant/50">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Blackwood Dairy (#104)</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary block font-semibold">NFC Gate Sensor Handshake</span>
+</div>
+<!-- Interactive Moving Vehicle Pins -->
+<!-- Tanker #04 (En-Route to Highland) -->
+<div class="absolute top-28 left-1/2 -translate-x-12 z-20 group cursor-pointer">
+<div class="flex items-center gap-1 bg-primary text-on-primary px-2 py-0.5 rounded-full shadow-lg text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px]">local_shipping</span>
+<span>Tanker #04 • 52 mph</span>
+</div>
+<div class="w-2 h-2 bg-primary rounded-full mx-auto -mt-0.5"></div>
+<!-- Popover on Hover -->
+<div class="hidden group-hover:block absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-48 p-2 bg-surface-container-lowest text-on-surface rounded-xl shadow-xl z-30">
+<p class="font-label-sm text-label-sm font-bold text-primary">DISP-9821 (Dave K.)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">18 MT LactoPlus • ETA 2:30 PM</p>
+</div>
+</div>
+<!-- Tanker #02 (Approaching Blackwood) -->
+<div class="absolute bottom-24 right-56 z-20 group cursor-pointer">
+<div class="flex items-center gap-1 bg-secondary text-on-secondary px-2 py-0.5 rounded-full shadow-lg text-[11px] font-bold">
+<span class="material-symbols-outlined text-[13px]">near_me</span>
+<span>Tanker #02 • Gate In</span>
+</div>
+<div class="w-2 h-2 bg-secondary rounded-full mx-auto -mt-0.5"></div>
+</div>
+<!-- Bottom Telemetry Ticker Overlay -->
+<div class="relative z-10 w-full bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center justify-between font-label-sm text-label-sm text-on-surface">
+<div class="flex items-center gap-space-sm">
+<span class="font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">radar</span> Regional Doppler Radar:
+              </span>
+<span class="text-on-surface-variant">Dry conditions, Road Vis 100%, 0 Heavy Wind Advisories on Ridge Run 104</span>
+</div>
+<span class="font-mono text-outline">GEOFENCE_ENGINE v4.2 // ONLINE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDEBAR / OPERATIONS CONTROL PANEL (4 Cols on XL) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md min-w-0">
+<!-- Panel 1: Bay Utilization & Loading Queues -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">conveyor_belt</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">Bay Status &amp; Loading Queues</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">3/4 Running</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Bay 01 -->
+<div class="p-space-sm bg-surface-container-low rounded-xl flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="font-bold text-on-surface flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Bay #01 • Tanker #04
+              </span>
+<span class="text-primary font-semibold">Loading 18 MT</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">LactoPlus 22% • Auger: 22.0 MT/hr</span>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<!-- Bay 02 -->
+<div class="p-space-sm bg-surface-container-low rounded-xl flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="font-bold text-on-surface flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Bay #02 • Pelleting Line
+              </span>
+<span class="text-secondary font-semibold">Steam Flaking #CR-9042</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">High-Yield Lactation • Auger: 18.5 MT/hr</span>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<!-- Bay 03 -->
+<div class="p-space-sm bg-surface-container-low rounded-xl flex flex-col gap-1 border-l-4 border-error">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="font-bold text-on-surface flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span> Bay #03 • NIR Lab Hold
+              </span>
+<span class="text-error font-bold">Awaiting Clearance</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Batch #MX-5510 • Moisture Spike 14.8%</span>
+<div class="flex items-center gap-2 mt-1">
+<button class="px-2 py-0.5 bg-error-container text-on-error-container rounded font-label-sm text-label-sm font-semibold hover:bg-error hover:text-on-error transition-colors" type="button">
+                Rerun NIR Assay
+              </button>
+<button class="px-2 py-0.5 bg-surface-container text-on-surface rounded font-label-sm text-label-sm" type="button">
+                Bypass Shift Lead
+              </button>
+</div>
+</div>
+<!-- Bay 04 -->
+<div class="p-space-sm bg-surface-container-low rounded-xl flex flex-col gap-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="font-bold text-outline flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span> Bay #04 • Cleanout Cycle
+              </span>
+<span class="text-outline font-semibold">Ready in 12m</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Next: Organic Calf Grower (DISP-9861)</span>
+</div>
+</div>
+</div>
+<!-- Panel 2: Farm Gate & Silo Discharging Readiness -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">wifi_tethering</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">Client Silo Handshake</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold">12 Armed</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="p-space-sm bg-surface-container-low rounded-xl flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm font-bold text-on-surface block">Highland Pastures Dairy (#408)</span>
+<span class="font-body-sm text-body-sm text-outline">Beacon #4412 • Gate Link Ready</span>
+</div>
+<span class="px-2 py-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold">
+              ARMED
+            </span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-xl flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm font-bold text-on-surface block">Silo #2 East Barn (Pneumatic Storz)</span>
+<span class="font-body-sm text-body-sm text-outline">Differential Pressure Sync: 1.8 Bar</span>
+</div>
+<span class="px-2 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+              PRESSURE OK
+            </span>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-xl flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm font-bold text-on-surface block">SunnyValley Farm (#312)</span>
+<span class="font-body-sm text-body-sm text-outline">Silo #1 High Bin • Sensor Level 12%</span>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+              EMPTY • READY
+            </span>
+</div>
+</div>
+</div>
+<!-- Panel 3: NIR Analytical Lab Release Feed -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">biotech</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">NIR Lab Assays Release</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Batch CoA Stream</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="p-space-sm bg-surface-container-low rounded-xl flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-primary">Batch #CR-9042 (Lactation Mix)</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold uppercase">Passed &amp; Sealed</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="px-1.5 py-0.5 bg-surface-container rounded font-bold">CP 24.5%</span>
+<span class="px-1.5 py-0.5 bg-surface-container rounded font-bold">TDN 82.0%</span>
+<span class="px-1.5 py-0.5 bg-surface-container rounded">Mycotoxin: 0.0 ppm</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-xl flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-primary">Batch #LP-4089 (LactoPlus 22%)</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold uppercase">Passed</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
+<span class="px-1.5 py-0.5 bg-surface-container rounded font-bold">CP 22.4%</span>
+<span class="px-1.5 py-0.5 bg-surface-container rounded">Moisture: 11.2%</span>
+<span class="px-1.5 py-0.5 bg-surface-container rounded">Fat: 4.8%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 4: Emergency Dispatch Controls -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs pb-space-xs">
+<div class="w-7 h-7 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[17px]">fmd_bad</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">Emergency &amp; Incident Controls</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="w-full py-2.5 px-space-sm bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary hover:text-on-secondary transition-colors rounded-xl font-label-md text-label-md font-bold flex items-center justify-center gap-2" id="fleetWeatherAlertBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span>Broadcast Fleet Weather/Detour Alert</span>
+</button>
+<button class="w-full py-2.5 px-space-sm bg-surface-container hover:bg-surface-container-high transition-colors rounded-xl font-label-md text-label-md text-on-surface font-semibold flex items-center justify-center gap-2" id="siloSurgeBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">shuffle</span>
+<span>Initiate Emergency Silo Surge Reroute</span>
+</button>
+<button class="w-full py-2.5 px-space-sm bg-surface-container-high hover:bg-surface-container transition-colors rounded-xl font-label-md text-label-md text-on-surface font-semibold flex items-center justify-center gap-2" id="masterManifestBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Generate Daily Master Manifest PDF</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    // Client-side interactions for tabs & actions
+    const filterContainer = document.getElementById('dispatchFilters');
+    if (filterContainer) {
+      const buttons = filterContainer.querySelectorAll('button');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-xs');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-xs');
+          btn.classList.remove('text-on-surface-variant');
+        });
+      });
+    }
+
+    const weatherBtn = document.getElementById('fleetWeatherAlertBtn');
+    if (weatherBtn) {
+      weatherBtn.addEventListener('click', () => {
+        alert('Active Fleet Weather Alert Broadcasted to all 8 In-Transit Drivers via Telematics Radio.');
+      });
+    }
+
+    const surgeBtn = document.getElementById('siloSurgeBtn');
+    if (surgeBtn) {
+      surgeBtn.addEventListener('click', () => {
+        alert('Silo Surge Protocol Initiated: Holding incoming farm returns at Bay #04.');
+      });
+    }
+
+    const manifestBtn = document.getElementById('masterManifestBtn');
+    if (manifestBtn) {
+      manifestBtn.addEventListener('click', () => {
+        alert('Generating Shift Alpha Master Dispatch Manifest (14 Deliveries, 142.5 MT)... Ready for download.');
+      });
+    }
+
+    const syncBtn = document.getElementById('refreshFeedBtn');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', () => {
+        syncBtn.classList.add('opacity-50');
+        setTimeout(() => {
+          syncBtn.classList.remove('opacity-50');
+          alert('12 Farm Silo NFC Gate Geofences Polled & Synchronized.');
+        }, 400);
+      });
+    }
+  })();
+</script></main></div></body></html>

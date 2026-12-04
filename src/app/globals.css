@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Brand palette from the SA Dairies logo (black + orange wave on white)
+   and the feed bag / posters (field green). */
+@theme {
+  --color-ink: #131313;
+  --color-ink-soft: #2a2a2a;
+  --color-orange: #f2781c;
+  --color-orange-hi: #ff9d2e;
+  --color-orange-press: #d9640e;
+  --color-orange-wash: #fff1e4;
+  --color-green: #146c3a;
+  --color-green-deep: #0b4a26;
+  --color-green-wash: #e6f2ea;
+  --color-paper: #ffffff;
+  --color-sand: #f6f2ec;
+  --color-line: #e7e0d5;
+  --color-muted: #55524d;
+
+  --font-latin: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), var(--font-montserrat), serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-latin);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+/* Nastaliq needs tall lines or the descenders collide. */
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+html[lang="ur"] .ur-tight {
+  line-height: 1.9;
+}
+
+/* Latin numbers and units stay in the Latin face inside Urdu pages. */
+.latin {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+/* Drawings carry Latin labels; never mirror them on Urdu pages. */
+svg {
+  direction: ltr;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-orange-hi);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+input {
+  caret-color: var(--color-orange);
+}
+
+/* Themed scrollbar. */
+html {
+  scrollbar-color: #c7beb1 var(--color-sand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The orange stripe painted along the bottom of the SA Dairies wall. */
+.wall-stripe {
+  height: 18px;
+  background: linear-gradient(90deg, var(--color-orange-press), var(--color-orange) 30%, var(--color-orange-hi));
+}
+
+/* Order slip: perforated top edge like a receipt book. */
+.slip-edge {
+  background-image: radial-gradient(circle at 8px 0, transparent 6px, #fff 6.5px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+  height: 10px;
+}
+
+@keyframes slip-in {
+  from {
+    transform: translateY(22px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(0) rotate(0);
+  }
+}
+.slip-in {
+  animation: slip-in 900ms var(--ease-out-expo) 150ms both;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+}
