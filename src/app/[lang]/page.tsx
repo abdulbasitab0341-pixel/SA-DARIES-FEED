@@ -1,46 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BUSINESS, DICT, PRODUCTS, formatRs, isLang, whatsappLink, type Lang, type Product } from "@/lib/site";
+import { BUSINESS, DICT, PRODUCTS, isLang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { OrderSlip } from "@/components/OrderSlip";
-import { ProductArt } from "@/components/ProductArt";
+import { ProductCards } from "@/components/ProductCards";
+import { BoriDrop } from "@/components/BoriDrop";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/Icons";
+import { ArrowIcon, PhoneIcon } from "@/components/Icons";
 import { Wave } from "@/components/Logo";
 import { HeroVideo } from "@/components/HeroVideo";
 import { Ticker } from "@/components/Ticker";
 import { VideoStage } from "@/components/VideoStage";
 import signWall from "../../../public/brand/sign-wall.jpg";
 import farmWall from "../../../public/brand/farm-wall.jpg";
-
-// Each product owns a full colour field from the brand: bag green, wave orange, logo black.
-const BANDS: Record<string, { bg: string; text: string; sub: string; chip: string; price: string; btn: string }> = {
-  "dairy-feed": {
-    bg: "bg-green",
-    text: "text-white",
-    sub: "text-white/80",
-    chip: "bg-white/12 text-white",
-    price: "text-white",
-    btn: "bg-white text-green-deep hover:bg-orange-wash",
-  },
-  "fatty-fat": {
-    bg: "bg-orange",
-    text: "text-ink",
-    sub: "text-ink/75",
-    chip: "bg-ink/10 text-ink",
-    price: "text-ink",
-    btn: "bg-ink text-white hover:bg-ink-soft",
-  },
-  "cow-mat": {
-    bg: "bg-ink",
-    text: "text-white",
-    sub: "text-white/70",
-    chip: "bg-white/10 text-white",
-    price: "text-orange-hi",
-    btn: "bg-orange text-ink hover:bg-orange-hi",
-  },
-};
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -88,6 +61,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 <Wave className="wave-in h-10 w-28 shrink-0 rtl:-scale-x-100 sm:h-12 sm:w-36" />
                 <p className="text-xl font-extrabold text-orange-hi sm:text-2xl">{t.hero.tagline}</p>
               </div>
+              {/* Phones: the bori drops into the hero as the page opens. */}
+              <div className="mt-4 flex justify-center lg:hidden">
+                <BoriDrop product={PRODUCTS[0]} alt={PRODUCTS[0].name[lang]} priority className="h-72" sizes="60vw" />
+              </div>
               <p className="mt-6 max-w-[46ch] text-lg text-white/80">{t.hero.lead}</p>
               <a href={`tel:${BUSINESS.phoneTel}`} className="group mt-9 inline-flex items-center gap-4 rounded-2xl">
                 <span className="grid size-14 place-items-center rounded-full bg-orange text-ink transition-transform duration-300 group-hover:scale-105">
@@ -107,8 +84,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
         <Ticker lang={lang} />
 
-        {/* PRODUCTS — one colour field per product, prices at poster scale. */}
-        <section id="products" className="scroll-mt-20">
+        {/* PRODUCTS — the catalogue as tall colour cards. */}
+        <section id="products" className="scroll-mt-20 bg-sand">
           <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 pb-12 pt-20 sm:px-6 lg:pt-28">
             <div>
               <h2 className="text-4xl font-black tracking-[-0.03em] text-ink sm:text-6xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:tracking-normal">
@@ -124,9 +101,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <ArrowIcon className="size-5 rtl:-scale-x-100" />
             </Link>
           </div>
-          {PRODUCTS.map((p, i) => (
-            <ProductBand key={p.id} product={p} lang={lang} flip={i % 2 === 1} />
-          ))}
+          <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:pb-28">
+            <ProductCards lang={lang} />
+          </div>
         </section>
 
         {/* VIDEOS */}
@@ -237,57 +214,5 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <SiteFooter lang={lang} />
     </>
-  );
-}
-
-function ProductBand({ product: p, lang, flip }: { product: Product; lang: Lang; flip: boolean }) {
-  const t = DICT[lang];
-  const c = BANDS[p.id];
-  const message = `${t.order.msg}\n• ${p.name[lang]} — ${formatRs(p.price)} / ${p.unit[lang]}`;
-  return (
-    <article className={`${c.bg} ${c.text} overflow-hidden`}>
-      <div
-        className={`mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-20 ${
-          flip ? "lg:[&>*:first-child]:order-2" : ""
-        }`}
-      >
-        <div className="relative flex justify-center">
-          <div aria-hidden className="absolute inset-x-6 bottom-2 top-10 rounded-full bg-white/10 blur-2xl" />
-          <ProductArt product={p} className="relative h-72 w-auto drop-shadow-[0_24px_30px_rgba(0,0,0,0.25)] sm:h-80 lg:h-[26rem]" />
-        </div>
-        <div>
-          <h3 className="text-4xl font-black tracking-[-0.03em] sm:text-6xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.5] [html[lang=ur]_&]:tracking-normal">
-            {p.name[lang]}
-          </h3>
-          <p className="mt-2 text-xl font-bold sm:text-2xl">{p.purpose[lang]}</p>
-          <p className={`mt-4 max-w-[48ch] text-lg ${c.sub}`}>{p.description[lang]}</p>
-          <dl className="mt-6 flex flex-wrap gap-2">
-            {p.specs.map((s) => (
-              <div key={s.label.en} className={`flex items-baseline gap-2 rounded-lg px-3 py-2 text-sm ${c.chip}`}>
-                <dt className="opacity-80">{s.label[lang]}</dt>
-                <dd className="latin font-extrabold">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-5">
-            <p className={`latin text-6xl font-black leading-none tracking-[-0.045em] sm:text-7xl lg:text-8xl ${c.price}`}>
-              {formatRs(p.price)}
-              <span className="ms-2 align-baseline font-[family-name:var(--font-urdu)] text-lg font-bold tracking-normal opacity-80">
-                / {p.unit[lang]}
-              </span>
-            </p>
-            <a
-              href={whatsappLink(message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex h-14 items-center gap-2 rounded-xl px-6 text-lg font-bold transition-colors ${c.btn}`}
-            >
-              <WhatsAppIcon className="size-6" />
-              {t.order.cta}
-            </a>
-          </div>
-        </div>
-      </div>
-    </article>
   );
 }

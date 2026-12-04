@@ -25,7 +25,17 @@ export type Product = {
   description: { ur: string; en: string };
   specs: { label: { ur: string; en: string }; value: string }[];
   kind: "bag" | "mat";
+  /** kg per unit, for the per-kg price (bags only) */
+  kg?: number;
+  /** real product photo (900×1024, transparent cut-out); falls back to the drawn art */
+  photo?: string;
+  /** campaign poster shown on the product page */
+  poster?: string;
 };
+
+export function productById(id: string) {
+  return PRODUCTS.find((p) => p.id === id);
+}
 
 export const PRODUCTS: Product[] = [
   {
@@ -40,6 +50,9 @@ export const PRODUCTS: Product[] = [
     },
     specs: [{ label: { ur: "وزن", en: "Weight" }, value: "40 kg" }],
     kind: "bag",
+    kg: 40,
+    photo: "/products/dairy-feed-cutout.webp",
+    poster: "/brand/poster-dairy-feed.webp",
   },
   {
     id: "fatty-fat",
@@ -53,6 +66,7 @@ export const PRODUCTS: Product[] = [
     },
     specs: [{ label: { ur: "وزن", en: "Weight" }, value: "40 kg" }],
     kind: "bag",
+    kg: 40,
   },
   {
     id: "cow-mat",
@@ -114,6 +128,17 @@ const ur = {
     lead: "دودھ بڑھانے، وزن بڑھانے اور فارم کی بہتر دیکھ بھال کے لیے۔",
     purpose: "مقصد",
     per: "فی",
+    details: "تفصیل دیکھیں",
+  },
+  product: {
+    all: "تمام مصنوعات",
+    todayRate: "آج کا ریٹ",
+    perKg: "فی کلو",
+    total: "کل",
+    order: "آرڈر کریں",
+    ring: "ORDER ON WHATSAPP",
+    others: "دیگر مصنوعات",
+    poster: "ایس اے فیڈ کا پوسٹر",
   },
   steps: {
     title: "آرڈر کیسے کریں",
@@ -199,6 +224,17 @@ const en: typeof ur = {
     lead: "For more milk, more weight and a better-kept farm.",
     purpose: "Purpose",
     per: "per",
+    details: "See details",
+  },
+  product: {
+    all: "All products",
+    todayRate: "Today's rate",
+    perKg: "per kg",
+    total: "Total",
+    order: "Order now",
+    ring: "ORDER ON WHATSAPP",
+    others: "Other products",
+    poster: "SA Feed poster",
   },
   steps: {
     title: "How to order",
