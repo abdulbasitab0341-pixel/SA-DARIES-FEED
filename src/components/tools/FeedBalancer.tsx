@@ -1,0 +1,367 @@
+"use client";
+
+import { useEffect, useId, useMemo, useState } from "react";
+import { whatsappLink, type Lang } from "@/lib/site";
+import { TOOLS_TEXT } from "@/lib/tools-text";
+import { FEEDS, analyze, feedById, leastCost, requirement, type Row } from "@/lib/nutrition";
+import { MinusIcon, WhatsAppIcon } from "../Icons";
+import { inputClass, num } from "./ui";
+
+// Feed balancing, ported from abtrader.pk/balancing: daily need from body
+// weight, milk and fat; a ration of forages and concentrates checked against
+// it; and a least-cost finder over the ingredients the farmer has added.
+
+type Line = { id: string; kg: string; price: string };
+type State = { bw: string; milk: string; fat: string; rows: Line[] };
+
+const KEY = "sa-balance-v1";
+const START: State = {
+  bw: "550",
+  milk: "20",
+  fat: "4",
+  rows: ["berseem", "silage", "toori", "chokar", "makai", "sarso-khal", "soybean-meal"].map((id) => ({
+    id,
+    kg: "",
+    price: String(feedById(id)?.price ?? ""),
+  })),
+};
+
+const nf = (v: number, d = 1) => v.toLocaleString("en-PK", { maximumFractionDigits: d });
+const rs = (v: number) => `Rs ${Math.round(v).toLocaleString("en-PK")}`;
+
+type Status = "ok" | "low" | "high";
+// "near": should sit close to the need; "min": should at least reach it.
+const status = (have: number, need: number, kind: "near" | "min"): Status => {
+  const r = need ? have / need : 1;
+  return kind === "near" ? (r < 0.95 ? "low" : r > 1.08 ? "high" : "ok") : r < 0.97 ? "low" : "ok";
+};
+
+export function FeedBalancer({ lang }: { lang: Lang }) {
+  const t = TOOLS_TEXT[lang].balance;
+  const c = TOOLS_TEXT[lang].common;
+  const [s, setS] = useState<State>(START);
+  const [note, setNote] = useState<{ text: string; warn: boolean } | null>(null);
+  const addId = useId();
+
+  // Keep the farmer's ration between visits.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || "null") as State | null;
+      if (saved && Array.isArray(saved.rows)) setS({ ...saved, rows: saved.rows.filter((r) => feedById(r.id)) });
+    } catch {}
+  }, []);
+  const update = (next: State) => {
+    setS(next);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {}
+  };
+  const setRow = (i: number, patch: Partial<Line>) =>
+    update({ ...s, rows: s.rows.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
+
+  const req = useMemo(() => requirement({ bw: num(s.bw), milk: num(s.milk), fat: num(s.fat) }), [s.bw, s.milk, s.fat]);
+  const full = (r: Line): Row => {
+    const f = feedById(r.id)!;
+    return { id: r.id, kg: num(r.kg), dm: f.dm, cp: f.cp, tdn: f.tdn, ndf: f.ndf, price: num(r.price), forage: f.forage };
+  };
+  const a = analyze(s.rows.map(full), req);
+  const milk = num(s.milk);
+
+  const used = new Set(s.rows.map((r) => r.id));
+  const free = FEEDS.filter((f) => !used.has(f.id) && !f.soon);
+  const soon = FEEDS.filter((f) => f.soon);
+
+  const findCheapest = () => {
+    const cands = s.rows.map(full).filter((x) => x.dm > 0 && x.tdn > 0 && x.price > 0);
+    if (cands.length < 3) return setNote({ text: t.aFew, warn: true });
+    const sol = leastCost(cands, req);
+    if (!sol) return setNote({ text: t.aNo, warn: true });
+    update({ ...s, rows: s.rows.map((r) => (cands.some((x) => x.id === r.id) ? { ...r, kg: sol[r.id] ? String(sol[r.id]) : "0" } : r)) });
+    setNote({ text: t.aOk, warn: false });
+  };
+
+  const checks = [
+    { label: t.dmi, have: a.dmKg, need: req.dmi, unit: "kg", st: status(a.dmKg, req.dmi, "near") },
+    { label: t.nel, have: a.nelS, need: req.nelReq, unit: "Mcal", st: status(a.nelS, req.nelReq, "near") },
+    { label: t.cp, have: a.cpPct, need: req.cpPct, unit: "%", st: status(a.cpPct, req.cpPct, "min") },
+    { label: t.ndf, have: a.ndfPct, need: 28, unit: "%", st: status(a.ndfPct, 28, "min") },
+    { label: t.forage, have: a.forPct, need: 40, unit: "%", st: status(a.forPct, 40, "min") },
+  ];
+  const stText = { ok: t.ok, low: t.low, high: t.high };
+  const stTone = {
+    ok: { pill: "bg-st-primary-fixed text-st-primary", bar: "bg-st-primary-c" },
+    low: { pill: "bg-[#ffdad6] text-st-error", bar: "bg-st-error" },
+    high: { pill: "bg-st-secondary-fixed text-st-secondary", bar: "bg-st-secondary-c" },
+  };
+
+  const message = [
+    `*SA Dairies & Feeds | ${t.msg}*`,
+    `${t.bw}: ${nf(num(s.bw))} kg · ${t.milk}: ${nf(milk)} · ${t.fat}: ${nf(num(s.fat))}%`,
+    ...s.rows.filter((r) => num(r.kg)).map((r) => `• ${feedById(r.id)!.name[lang]}: ${nf(num(r.kg))} kg`),
+    `${t.cp}: ${nf(a.cpPct)}% · ${t.nel}: ${nf(a.nelS)} / ${nf(req.nelReq)} Mcal`,
+    `${t.cost}: ${rs(a.cost)}`,
+  ].join("\n");
+
+  return (
+    <section id="balance" className="scroll-mt-28 py-6 lg:py-8">
+      <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_8px_30px_-12px_rgba(17,28,45,0.18)]">
+        <div className="p-5 sm:p-8">
+          <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-st-on [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.8] [html[lang=ur]_&]:tracking-normal">
+            {t.title}
+          </h2>
+          <p className="mt-1 max-w-[56ch] text-st-variant">{t.lead}</p>
+        </div>
+
+        <div className="grid gap-6 px-5 pb-6 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-10 lg:pb-8">
+          {/* 1 — animal and daily need */}
+          <div className="grid content-start gap-5">
+            <StepTitle n={1} text={t.step1} />
+            <div className="grid grid-cols-3 gap-3">
+              <Field label={t.bw} value={s.bw} suffix="kg" onChange={(v) => update({ ...s, bw: v })} />
+              <Field label={t.milk} value={s.milk} suffix="L" onChange={(v) => update({ ...s, milk: v })} />
+              <Field label={t.fat} value={s.fat} suffix="%" onChange={(v) => update({ ...s, fat: v })} />
+            </div>
+            <div className="rounded-[1.25rem] bg-st-primary p-5 text-white">
+              <p className="text-xs font-bold uppercase tracking-[0.04em] text-st-on-primary-c [html[lang=ur]_&]:text-sm [html[lang=ur]_&]:normal-case">
+                {t.need}
+              </p>
+              <dl className="mt-3 grid grid-cols-3 gap-2">
+                {[
+                  { l: t.dmi, v: nf(req.dmi), u: "kg" },
+                  { l: t.nel, v: nf(req.nelReq), u: "Mcal" },
+                  { l: t.cp, v: nf(req.cpPct), u: "%" },
+                ].map((m) => (
+                  <div key={m.l} className="flex flex-col-reverse rounded-xl bg-st-primary-c px-3 py-3">
+                    <dt className="mt-1 text-xs text-st-on-primary-c ur-tight">
+                      {m.l} <span className="latin text-[11px] text-st-primary-fixed-dim">({m.u})</span>
+                    </dt>
+                    <dd className="latin text-[1.6rem] font-extrabold leading-none tracking-[-0.03em]">{m.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          {/* 2 — ration */}
+          <div className="grid content-start gap-4">
+            <StepTitle n={2} text={t.step2} />
+            <p className="-mt-2 text-sm text-st-variant ur-tight">{t.ration}</p>
+            <ul className="grid gap-2.5">
+              {s.rows.map((r, i) => {
+                const f = feedById(r.id)!;
+                const share = a.asFed ? (num(r.kg) / a.asFed) * 100 : 0;
+                return (
+                  <li key={r.id} className="rounded-2xl bg-st-low p-3">
+                    <div className="flex items-center gap-2">
+                      <span className="min-w-0 flex-1 truncate font-bold text-st-on [html[lang=ur]_&]:leading-[1.9]">{f.name[lang]}</span>
+                      {f.forage && (
+                        <span className="rounded-full bg-st-primary-fixed px-2 py-0.5 text-[11px] font-bold text-st-primary">{t.farm}</span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => update({ ...s, rows: s.rows.filter((_, j) => j !== i) })}
+                        aria-label={`${t.remove}: ${f.name[lang]}`}
+                        className="grid size-9 shrink-0 place-items-center rounded-full text-st-outline hover:bg-white hover:text-st-error"
+                      >
+                        <MinusIcon className="size-4" />
+                      </button>
+                    </div>
+                    <div className="mt-2 grid grid-cols-2 gap-2">
+                      <MiniField label="kg" value={r.kg} onChange={(v) => setRow(i, { kg: v })} placeholder="0" />
+                      <MiniField label={t.price} value={r.price} onChange={(v) => setRow(i, { price: v })} />
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-st-highest">
+                      <div className="h-full rounded-full bg-st-primary-c transition-[width] duration-500" style={{ width: `${share}%` }} />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div>
+              <label htmlFor={addId} className="block text-sm font-semibold text-st-variant ur-tight">
+                {t.add}
+              </label>
+              <select
+                id={addId}
+                value=""
+                onChange={(e) => {
+                  if (!e.target.value) return;
+                  const f = feedById(e.target.value)!;
+                  update({ ...s, rows: [...s.rows, { id: f.id, kg: "", price: String(f.price) }] });
+                }}
+                className="mt-1.5 h-12 w-full rounded-2xl border border-st-outline-v bg-white px-3 font-semibold text-st-on focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary"
+              >
+                <option value="">{t.pick}</option>
+                {[
+                  { label: t.farm, list: free.filter((f) => f.forage) },
+                  { label: t.shop, list: free.filter((f) => !f.forage) },
+                ].map(
+                  (g) =>
+                    g.list.length > 0 && (
+                      <optgroup key={g.label} label={g.label}>
+                        {g.list.map((f) => (
+                          <option key={f.id} value={f.id}>
+                            {f.name[lang]}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ),
+                )}
+                <optgroup label={t.sa}>
+                  {soon.map((f) => (
+                    <option key={f.id} value={f.id} disabled>
+                      {f.name[lang]} · {t.soon}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
+
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {soon.map((f) => (
+                <li key={f.id} className="flex items-center justify-between gap-2 rounded-2xl border border-dashed border-st-outline-v px-3 py-2.5">
+                  <span className="font-bold text-st-on">{f.name[lang]}</span>
+                  <span className="rounded-full bg-st-secondary-fixed px-2 py-0.5 text-[11px] font-bold text-st-secondary">{t.soon}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="grid grid-cols-[1fr_auto] gap-2">
+              <button
+                type="button"
+                onClick={findCheapest}
+                className="h-12 rounded-full bg-st-primary px-5 font-bold text-white hover:bg-st-primary-c"
+              >
+                {t.auto}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  update({ ...s, rows: s.rows.map((r) => ({ ...r, kg: "" })) });
+                  setNote(null);
+                }}
+                className="h-12 rounded-full border border-st-outline-v px-5 font-bold text-st-variant hover:bg-st-low"
+              >
+                {t.clear}
+              </button>
+            </div>
+            {note && (
+              <p role="status" className={`rounded-xl px-3 py-2 text-sm ur-tight ${note.warn ? "bg-[#ffdad6] text-st-error" : "bg-st-primary-fixed text-st-primary"}`}>
+                {note.text}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* 3 — result */}
+        <div className="border-t border-st-outline-v/60 bg-st-surface px-5 py-6 sm:px-8 lg:py-8">
+          <StepTitle n={3} text={t.step3} />
+          {a.dmKg ? (
+            <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10">
+              <ul className="grid gap-3">
+                {checks.map((k) => (
+                  <li key={k.label} className="rounded-2xl bg-white p-3.5 shadow-[0_1px_2px_rgba(17,28,45,0.06)]">
+                    <div className="flex items-center gap-2">
+                      <span className="flex-1 font-semibold text-st-on ur-tight">{k.label}</span>
+                      <span className="latin text-sm text-st-variant">
+                        <b className="text-base font-extrabold text-st-on">{nf(k.have)}</b> / {nf(k.need)} {k.unit}
+                      </span>
+                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${stTone[k.st].pill}`}>{stText[k.st]}</span>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-st-highest">
+                      <div
+                        className={`h-full rounded-full transition-[width] duration-500 ${stTone[k.st].bar}`}
+                        style={{ width: `${Math.min(100, k.need ? (k.have / k.need) * 100 : 0)}%` }}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="grid content-start gap-3">
+                <dl className="grid grid-cols-2 gap-3">
+                  <Metric label={t.asFed} value={`${nf(a.asFed)} kg`} />
+                  {milk > 0 && <Metric label={t.perLitre} value={rs(a.cost / milk)} />}
+                </dl>
+                <div className="flex items-center justify-between gap-3 rounded-[1.25rem] bg-st-primary p-5 text-white">
+                  <span className="text-sm text-st-on-primary-c ur-tight">{t.cost}</span>
+                  <span className="latin text-[1.75rem] font-extrabold leading-none tracking-[-0.03em]">{rs(a.cost)}</span>
+                </div>
+                <a
+                  href={whatsappLink(message)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-12 items-center justify-center gap-2 rounded-full bg-st-secondary-c font-bold text-st-on hover:brightness-95"
+                >
+                  <WhatsAppIcon className="size-5" />
+                  {c.share}
+                </a>
+              </div>
+            </div>
+          ) : (
+            <p className="mt-4 rounded-2xl bg-white p-5 text-center text-st-variant ur-tight">{t.empty}</p>
+          )}
+          <p className="mt-5 text-xs text-st-variant ur-tight">{t.note}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StepTitle({ n, text }: { n: number; text: string }) {
+  return (
+    <h3 className="flex items-center gap-2.5 text-lg font-bold text-st-on">
+      <span className="latin grid size-7 place-items-center rounded-full bg-st-primary text-sm font-extrabold text-white">{n}</span>
+      {text}
+    </h3>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-col-reverse rounded-2xl bg-white p-3.5 shadow-[0_1px_2px_rgba(17,28,45,0.06)]">
+      <dt className="mt-1 text-xs text-st-variant ur-tight">{label}</dt>
+      <dd className="latin text-xl font-extrabold tracking-[-0.02em] text-st-on">{value}</dd>
+    </div>
+  );
+}
+
+function Field({ label, value, suffix, onChange }: { label: string; value: string; suffix: string; onChange: (v: string) => void }) {
+  const id = useId();
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="block truncate text-xs font-semibold text-st-variant ur-tight">
+        {label}
+      </label>
+      <div className="relative mt-1">
+        <input
+          id={id}
+          inputMode="decimal"
+          value={value}
+          onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, ""))}
+          className={`${inputClass} pe-9`}
+        />
+        <span className="latin pointer-events-none absolute inset-y-0 end-2.5 flex items-center text-xs text-st-outline">{suffix}</span>
+      </div>
+    </div>
+  );
+}
+
+function MiniField({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+  const id = useId();
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className="block truncate text-[11px] font-semibold text-st-variant ur-tight">
+        {label}
+      </label>
+      <input
+        id={id}
+        inputMode="decimal"
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value.replace(/[^0-9.]/g, ""))}
+        className="latin mt-0.5 h-10 w-full min-w-0 rounded-xl border border-st-outline-v bg-white px-2.5 font-semibold text-st-on placeholder:font-normal placeholder:text-st-outline focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary"
+      />
+    </div>
+  );
+}

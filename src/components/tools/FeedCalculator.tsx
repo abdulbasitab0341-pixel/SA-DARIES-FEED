@@ -49,7 +49,7 @@ export function FeedCalculator({ lang }: { lang: Lang }) {
               href={whatsappLink(message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex h-12 items-center justify-center gap-2 rounded-xl bg-green font-bold text-white hover:bg-green-deep"
+              className="mt-4 flex h-12 items-center justify-center gap-2 rounded-xl bg-st-primary font-bold text-white hover:bg-st-primary-c"
             >
               <WhatsAppIcon className="size-5" />
               {t.common.order}
@@ -67,8 +67,8 @@ export function FeedCalculator({ lang }: { lang: Lang }) {
           onChange={setProductId}
           options={FEEDS.map((p) => ({ value: p.id, label: p.name[lang] }))}
         />
-        <p className="mt-1.5 text-sm text-muted">
-          <span className="latin font-bold text-ink">{formatRs(product.price)}</span> / {product.unit[lang]} · <span className="latin">40 kg</span>
+        <p className="mt-1.5 text-sm text-st-variant">
+          <span className="latin font-bold text-st-on">{formatRs(product.price)}</span> / {product.unit[lang]} · <span className="latin">40 kg</span>
         </p>
       </div>
       <NumberField label={t.common.animals} value={animals} onChange={setAnimals} placeholder="20" />

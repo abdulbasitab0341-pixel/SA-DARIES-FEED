@@ -187,6 +187,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
             <ul className="divide-y divide-white/15 border-y border-white/15">
               {[
+                { id: "balance", label: tools.balance.title, sub: tools.balance.lead },
                 { id: "feed", label: tools.feed.title, sub: tools.feed.lead },
                 { id: "mats", label: tools.mat.title, sub: tools.mat.lead },
                 { id: "milk", label: tools.milk.title, sub: tools.milk.lead },

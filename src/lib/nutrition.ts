@@ -1,0 +1,231 @@
+// Dairy ration maths (ported from abtrader.pk/balancing). Typical textbook
+// estimates (NRC-style rules of thumb), good for planning; for exact rations
+// use lab values and a nutritionist.
+//
+// Feed values: dm = % dry matter as fed; cp, tdn, ndf = % of dry matter.
+// price = Rs per kg as fed (the farmer can change it in the tool).
+
+import type { Lang } from "./site";
+
+export type Feed = {
+  id: string;
+  name: Record<Lang, string>;
+  forage?: boolean;
+  /** SA products whose values are not published yet */
+  soon?: boolean;
+  dm: number;
+  cp: number;
+  tdn: number;
+  ndf: number;
+  price: number;
+};
+
+// Forage values and prices: abtrader.pk defaults. Concentrate values and
+// prices: abtrader.pk catalogue, 4 Dec 2026 (chokar: Rs 3000 per 34 kg bag).
+export const FEEDS: Feed[] = [
+  { id: "berseem", forage: true, name: { ur: "برسیم (ہرا)", en: "Berseem (green)" }, dm: 15, cp: 20, tdn: 62, ndf: 40, price: 6 },
+  { id: "silage", forage: true, name: { ur: "مکئی کا سائیلج", en: "Maize silage" }, dm: 30, cp: 8, tdn: 68, ndf: 48, price: 9 },
+  { id: "jawar", forage: true, name: { ur: "ہری مکئی / جوار", en: "Green maize / jowar" }, dm: 22, cp: 9, tdn: 60, ndf: 55, price: 6 },
+  { id: "toori", forage: true, name: { ur: "توڑی (بھوسہ)", en: "Wheat straw (toori)" }, dm: 90, cp: 3.5, tdn: 42, ndf: 78, price: 30 },
+  { id: "chokar", name: { ur: "چوکر", en: "Wheat bran (chokar)" }, dm: 91.4, cp: 15, tdn: 71, ndf: 42.5, price: 88.2 },
+  { id: "makai", name: { ur: "مکئی", en: "Maize" }, dm: 87.3, cp: 9.1, tdn: 88.1, ndf: 10.6, price: 74 },
+  { id: "rice-polish", name: { ur: "پالش", en: "Rice polish" }, dm: 90.2, cp: 15.9, tdn: 76.4, ndf: 24.7, price: 80 },
+  { id: "maize-gluten-30", name: { ur: "مکئی گلوٹن 30%", en: "Maize gluten feed 30%" }, dm: 88.3, cp: 29, tdn: 77.7, ndf: 30.6, price: 85 },
+  { id: "banola-khal", name: { ur: "بنولہ کھل", en: "Cottonseed cake (banola khal)" }, dm: 93.5, cp: 23, tdn: 50.3, ndf: 63.4, price: 95 },
+  { id: "sarso-khal", name: { ur: "سرسوں کھل", en: "Mustard cake (sarson khal)" }, dm: 89.4, cp: 34.9, tdn: 73, ndf: 21.4, price: 97 },
+  { id: "canola-meal", name: { ur: "کینولا میل", en: "Canola meal" }, dm: 88.8, cp: 39.6, tdn: 70.1, ndf: 31.2, price: 120 },
+  { id: "soybean-meal", name: { ur: "سویابین میل", en: "Soybean meal" }, dm: 87.7, cp: 49.5, tdn: 84.3, ndf: 14.8, price: 170 },
+  // SA products: values to be added (later from the admin page).
+  { id: "dairy-feed", soon: true, name: { ur: "ایس اے ڈیری فیڈ", en: "SA Dairy Feed" }, dm: 0, cp: 0, tdn: 0, ndf: 0, price: 87.5 },
+  { id: "fatty-fat", soon: true, name: { ur: "فیٹی فیٹ", en: "Fatty Fat" }, dm: 0, cp: 0, tdn: 0, ndf: 0, price: 90 },
+];
+
+export const feedById = (id: string) => FEEDS.find((f) => f.id === id);
+
+/** Net energy for lactation, Mcal per kg dry matter. */
+export const nel = (tdn: number) => (tdn > 0 ? Math.max(0, 0.0245 * tdn - 0.12) : 0);
+
+export type Requirement = {
+  dmi: number;
+  nelReq: number;
+  cpPct: number;
+  cpKg: number;
+  ndfMin: number;
+  forageMin: number;
+};
+
+export function requirement({ bw, milk, fat }: { bw: number; milk: number; fat: number }): Requirement {
+  bw = bw || 550;
+  milk = milk || 0;
+  fat = fat || 4;
+  const dmi = Math.min(0.04 * bw, 0.025 * bw + 0.1 * milk);
+  const nelReq = 0.08 * Math.pow(bw, 0.75) + milk * (0.3512 + 0.0962 * fat);
+  const cpPct = milk <= 10 ? 13 : milk <= 20 ? 15 : milk <= 30 ? 16.5 : 17.5;
+  return { dmi, nelReq, cpPct, cpKg: (cpPct / 100) * dmi, ndfMin: 0.28 * dmi, forageMin: 0.4 * dmi };
+}
+
+export type Row = { id: string; kg: number; dm: number; cp: number; tdn: number; ndf: number; price: number; forage?: boolean };
+
+export function analyze(rows: Row[], req: Requirement) {
+  let dmKg = 0, cpKg = 0, nelS = 0, ndfKg = 0, forKg = 0, cost = 0, asFed = 0;
+  for (const r of rows) {
+    const kg = r.kg || 0;
+    if (!kg) continue;
+    const dm = (kg * (r.dm || 0)) / 100;
+    dmKg += dm;
+    asFed += kg;
+    cpKg += (dm * (r.cp || 0)) / 100;
+    ndfKg += (dm * (r.ndf || 0)) / 100;
+    nelS += dm * nel(r.tdn || 0);
+    if (r.forage) forKg += dm;
+    cost += kg * (r.price || 0);
+  }
+  return {
+    asFed, dmKg, cpKg, nelS, ndfKg, forKg, cost,
+    cpPct: dmKg ? (cpKg / dmKg) * 100 : 0,
+    ndfPct: dmKg ? (ndfKg / dmKg) * 100 : 0,
+    forPct: dmKg ? (forKg / dmKg) * 100 : 0,
+    dmiPct: req.dmi ? (dmKg / req.dmi) * 100 : 0,
+    nelPct: req.nelReq ? (nelS / req.nelReq) * 100 : 0,
+  };
+}
+
+/* ---------- least-cost optimiser: two-phase simplex (Bland's rule) ---------- */
+type Constraint = { a: number[]; op: "=" | ">=" | "<="; b: number };
+
+// minimise c·x subject to rows and x >= 0. Returns x or null.
+export function simplex(c: number[], rows: Constraint[]): number[] | null {
+  const n = c.length, m = rows.length, EPS = 1e-9;
+  let nSlack = 0, nArt = 0;
+  const R = rows.map((r) => {
+    let a = r.a.slice(), b = r.b, op = r.op;
+    if (b < 0) {
+      a = a.map((v) => -v);
+      b = -b;
+      op = op === "<=" ? ">=" : op === ">=" ? "<=" : "=";
+    }
+    return { a, b, op };
+  });
+  R.forEach((r) => {
+    if (r.op !== "=") nSlack++;
+    if (r.op !== "<=") nArt++;
+  });
+  const W = n + nSlack + nArt + 1;
+  const T = R.map(() => new Array<number>(W).fill(0));
+  const basis = new Array<number>(m);
+  let si = n, ai = n + nSlack;
+  const artCols: number[] = [];
+  R.forEach((r, i) => {
+    r.a.forEach((v, j) => (T[i][j] = v));
+    T[i][W - 1] = r.b;
+    if (r.op === "<=") {
+      T[i][si] = 1;
+      basis[i] = si++;
+    } else if (r.op === ">=") {
+      T[i][si++] = -1;
+      T[i][ai] = 1;
+      basis[i] = ai;
+      artCols.push(ai++);
+    } else {
+      T[i][ai] = 1;
+      basis[i] = ai;
+      artCols.push(ai++);
+    }
+  });
+  const run = (obj: number[], allowed: (j: number) => boolean) => {
+    for (let it = 0; it < 5000; it++) {
+      let enter = -1;
+      for (let j = 0; j < W - 1; j++) {
+        if (!allowed(j) || basis.includes(j)) continue;
+        let z = 0;
+        for (let i = 0; i < m; i++) z += obj[basis[i]] * T[i][j];
+        if (obj[j] - z < -EPS) {
+          enter = j;
+          break;
+        }
+      }
+      if (enter < 0) return true;
+      let leave = -1, best = Infinity;
+      for (let i = 0; i < m; i++)
+        if (T[i][enter] > EPS) {
+          const q = T[i][W - 1] / T[i][enter];
+          if (q < best - EPS || (Math.abs(q - best) <= EPS && leave >= 0 && basis[i] < basis[leave])) {
+            best = q;
+            leave = i;
+          }
+        }
+      if (leave < 0) return false; // unbounded
+      const p = T[leave][enter];
+      for (let j = 0; j < W; j++) T[leave][j] /= p;
+      for (let i = 0; i < m; i++)
+        if (i !== leave) {
+          const f = T[i][enter];
+          if (Math.abs(f) > EPS) for (let j = 0; j < W; j++) T[i][j] -= f * T[leave][j];
+        }
+      basis[leave] = enter;
+    }
+    return false;
+  };
+  const isArt = (j: number) => j >= n + nSlack;
+  if (nArt) {
+    const o1 = new Array<number>(W - 1).fill(0);
+    artCols.forEach((j) => (o1[j] = 1));
+    run(o1, () => true);
+    let infeas = 0;
+    for (let i = 0; i < m; i++) if (isArt(basis[i])) infeas += T[i][W - 1];
+    if (infeas > 1e-6) return null;
+    // drive any remaining zero-level artificials out of the basis
+    for (let i = 0; i < m; i++)
+      if (isArt(basis[i])) {
+        for (let j = 0; j < n + nSlack; j++)
+          if (Math.abs(T[i][j]) > EPS) {
+            const p = T[i][j];
+            for (let k = 0; k < W; k++) T[i][k] /= p;
+            for (let r = 0; r < m; r++)
+              if (r !== i) {
+                const f = T[r][j];
+                for (let k = 0; k < W; k++) T[r][k] -= f * T[i][k];
+              }
+            basis[i] = j;
+            break;
+          }
+      }
+  }
+  const o2 = new Array<number>(W - 1).fill(0);
+  c.forEach((v, j) => (o2[j] = v));
+  if (!run(o2, (j) => !isArt(j))) return null;
+  const x = new Array<number>(n).fill(0);
+  for (let i = 0; i < m; i++) if (basis[i] < n) x[basis[i]] = T[i][W - 1];
+  return x;
+}
+
+/** Cheapest mix that meets the requirement. Returns { id: kg as fed } or null. */
+export function leastCost(
+  cands: Row[],
+  req: Requirement,
+  { maxShare = 0.3, forageMax = 0.6 } = {},
+): Record<string, number> | null {
+  const k = cands.filter((x) => x.dm > 0 && x.tdn > 0 && x.price > 0);
+  if (!k.length) return null;
+  const D = req.dmi;
+  const rows: Constraint[] = [
+    { a: k.map(() => 1), op: "=", b: D },
+    { a: k.map((x) => nel(x.tdn)), op: ">=", b: req.nelReq },
+    { a: k.map((x) => x.cp / 100), op: ">=", b: req.cpKg },
+    { a: k.map((x) => x.ndf / 100), op: ">=", b: req.ndfMin },
+    { a: k.map((x) => (x.forage ? 1 : 0)), op: ">=", b: req.forageMin },
+    { a: k.map((x) => (x.forage ? 1 : 0)), op: "<=", b: forageMax * D },
+  ];
+  k.forEach((x, i) => {
+    const a = k.map(() => 0);
+    a[i] = 1;
+    rows.push({ a, op: "<=", b: (x.forage ? forageMax : maxShare) * D });
+  });
+  const sol = simplex(k.map((x) => x.price / (x.dm / 100)), rows); // Rs per kg dry matter
+  if (!sol) return null;
+  const out: Record<string, number> = {};
+  k.forEach((x, i) => {
+    if (sol[i] > 1e-4) out[x.id] = Math.round((sol[i] / (x.dm / 100)) * 10) / 10;
+  });
+  return out;
+}

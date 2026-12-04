@@ -8,7 +8,7 @@ export function num(value: string) {
 }
 
 export const inputClass =
-  "latin h-12 w-full min-w-0 rounded-xl border border-[#cfc8bc] bg-white px-3 text-lg font-semibold text-ink placeholder:font-normal placeholder:text-[#8a857d] focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange";
+  "latin h-12 w-full min-w-0 rounded-2xl border border-st-outline-v bg-white px-3 text-lg font-semibold text-st-on placeholder:font-normal placeholder:text-st-outline focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary";
 
 export function NumberField({
   label,
@@ -26,7 +26,7 @@ export function NumberField({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-ink-soft ur-tight">
+      <label htmlFor={id} className="block text-sm font-semibold text-st-variant ur-tight">
         {label}
       </label>
       <div className="relative mt-1.5">
@@ -39,7 +39,7 @@ export function NumberField({
           className={`${inputClass} ${suffix ? "pe-14" : ""}`}
         />
         {suffix && (
-          <span className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-muted">
+          <span className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-sm text-st-variant">
             {suffix}
           </span>
         )}
@@ -61,18 +61,18 @@ export function Segmented<T extends string>({
 }) {
   return (
     <fieldset>
-      <legend className="text-sm font-semibold text-ink-soft ur-tight">{label}</legend>
-      <div className="mt-1.5 flex rounded-xl bg-sand p-1">
+      <legend className="text-sm font-semibold text-st-variant ur-tight">{label}</legend>
+      <div className="mt-1.5 flex gap-1 rounded-full bg-st-low p-1">
         {options.map((o) => (
           <button
             key={o.value}
             type="button"
             aria-pressed={value === o.value}
             onClick={() => onChange(o.value)}
-            className={`h-10 flex-1 rounded-lg px-3 text-sm font-bold transition-colors ${
+            className={`h-10 flex-1 rounded-full px-3 text-sm font-bold transition-colors ${
               value === o.value
-                ? "bg-white text-ink shadow-[0_1px_3px_rgba(19,19,19,0.12)]"
-                : "text-muted hover:text-ink"
+                ? "bg-st-primary text-white shadow-[0_2px_6px_rgba(0,54,42,0.25)]"
+                : "text-st-variant hover:bg-white hover:text-st-on"
             }`}
           >
             {o.label}
@@ -94,10 +94,10 @@ export function ResultRow({
   strong?: boolean;
   tone?: "good" | "bad";
 }) {
-  const color = tone === "good" ? "text-green" : tone === "bad" ? "text-[#c0261b]" : "text-ink";
+  const color = tone === "good" ? "text-st-primary-c" : tone === "bad" ? "text-st-error" : "text-st-on";
   return (
-    <div className={`flex items-baseline justify-between gap-4 py-2.5 ${strong ? "border-t-2 border-ink pt-3" : ""}`}>
-      <dt className={`text-sm ur-tight ${strong ? "font-bold text-ink" : "text-muted"}`}>{label}</dt>
+    <div className={`flex items-baseline justify-between gap-4 py-2.5 ${strong ? "border-t-2 border-st-primary pt-3" : ""}`}>
+      <dt className={`text-sm ur-tight ${strong ? "font-bold text-st-on" : "text-st-variant"}`}>{label}</dt>
       <dd className={`latin text-end font-extrabold tracking-tight ${strong ? "text-3xl" : "text-xl"} ${color}`}>
         {value}
       </dd>
@@ -119,21 +119,21 @@ export function ToolFrame({
   result: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-28 border-t border-line py-14 lg:py-16">
-      <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">
+    <section id={id} className="scroll-mt-28 py-6 lg:py-8">
+      <div className="grid gap-6 rounded-[1.5rem] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(17,28,45,0.18)] sm:p-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
         <div>
-          <h2 className="text-2xl font-black tracking-tight text-ink sm:text-3xl [html[lang=ur]_&]:font-bold">
+          <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-st-on [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.8] [html[lang=ur]_&]:tracking-normal">
             {title}
           </h2>
-          <p className="mt-2 max-w-[48ch] text-muted">{lead}</p>
+          <p className="mt-1 max-w-[48ch] text-st-variant">{lead}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">{children}</div>
         </div>
-        <div className="self-start rounded-2xl bg-sand p-5 sm:p-6">{result}</div>
+        <div className="self-start rounded-[1.25rem] bg-st-low p-5 sm:p-6">{result}</div>
       </div>
     </section>
   );
 }
 
 export function EmptyResult({ text }: { text: string }) {
-  return <p className="py-6 text-center text-muted ur-tight">{text}</p>;
+  return <p className="py-6 text-center text-st-variant ur-tight">{text}</p>;
 }

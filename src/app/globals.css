@@ -21,6 +21,39 @@
   --font-urdu: var(--font-nastaliq), var(--font-montserrat), serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Tools page: the Google Stitch "Custom Ration" theme. */
+  --color-st-primary: #00362a;
+  --color-st-primary-c: #124e3f;
+  --color-st-on-primary-c: #86beab;
+  --color-st-primary-fixed: #b4efda;
+  --color-st-primary-fixed-dim: #99d2be;
+  --color-st-secondary: #7f5700;
+  --color-st-secondary-c: #fdba45;
+  --color-st-secondary-fixed: #ffdeae;
+  --color-st-surface: #f9f9ff;
+  --color-st-low: #f0f3ff;
+  --color-st-cont: #e7eeff;
+  --color-st-high: #dee8ff;
+  --color-st-highest: #d8e3fb;
+  --color-st-on: #111c2d;
+  --color-st-variant: #404945;
+  --color-st-outline: #707975;
+  --color-st-outline-v: #bfc9c3;
+  --color-st-error: #ba1a1a;
+}
+
+/* Tools page wrapper: Plus Jakarta Sans for Latin text and numbers. */
+.stitch {
+  --font-latin: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-latin);
+  color: var(--color-st-on);
+}
+html[lang="ur"] .stitch {
+  font-family: var(--font-nastaliq), var(--font-latin), serif;
+}
+.stitch :focus-visible {
+  outline-color: var(--color-st-primary);
 }
 
 html {

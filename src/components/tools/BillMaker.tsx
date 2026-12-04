@@ -72,9 +72,9 @@ export function BillMaker({ lang }: { lang: Lang }) {
   const waTarget = phone.replace(/\D/g, "").replace(/^0/, "92");
 
   return (
-    <section id="bill" className="scroll-mt-28 border-t border-line py-14 lg:py-16">
-      <h2 className="text-2xl font-black tracking-tight text-ink sm:text-3xl [html[lang=ur]_&]:font-bold">{b.title}</h2>
-      <p className="mt-2 max-w-[48ch] text-muted">{b.lead}</p>
+    <section id="bill" className="my-6 scroll-mt-28 rounded-[1.5rem] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(17,28,45,0.18)] sm:p-8 lg:my-8">
+      <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-st-on [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.8] [html[lang=ur]_&]:tracking-normal">{b.title}</h2>
+      <p className="mt-1 max-w-[48ch] text-st-variant">{b.lead}</p>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
         {/* Form */}
@@ -96,13 +96,13 @@ export function BillMaker({ lang }: { lang: Lang }) {
 
           <ul className="grid gap-3">
             {lines.map((l) => (
-              <li key={l.key} className="grid grid-cols-2 gap-2 rounded-xl border border-line p-3 sm:grid-cols-[1.6fr_0.7fr_1fr_auto]">
+              <li key={l.key} className="grid grid-cols-2 gap-2 rounded-xl border border-st-outline-v p-3 sm:grid-cols-[1.6fr_0.7fr_1fr_auto]">
                 <div className="col-span-2 grid gap-2 sm:col-span-1">
                   <select
                     aria-label={b.item}
                     value={l.item}
                     onChange={(e) => update(l.key, { item: e.target.value })}
-                    className="h-12 w-full rounded-xl border border-[#cfc8bc] bg-white px-3 font-semibold text-ink focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange"
+                    className="h-12 w-full rounded-xl border border-st-outline-v bg-white px-3 font-semibold text-st-on focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary"
                   >
                     {PRODUCTS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -117,7 +117,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
                       placeholder={b.customName}
                       value={l.name}
                       onChange={(e) => update(l.key, { name: e.target.value })}
-                      className="h-12 w-full rounded-xl border border-[#cfc8bc] bg-white px-3 text-ink focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange"
+                      className="h-12 w-full rounded-xl border border-st-outline-v bg-white px-3 text-st-on focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary"
                     />
                   )}
                 </div>
@@ -140,7 +140,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
                   aria-label={b.remove}
                   disabled={lines.length === 1}
                   onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))}
-                  className="col-span-2 grid h-12 place-items-center rounded-xl border border-line text-muted hover:border-[#c0261b] hover:text-[#c0261b] disabled:opacity-40 disabled:hover:border-line disabled:hover:text-muted sm:col-span-1 sm:w-12"
+                  className="col-span-2 grid h-12 place-items-center rounded-xl border border-st-outline-v text-st-variant hover:border-st-error hover:text-st-error disabled:opacity-40 disabled:hover:border-st-outline-v disabled:hover:text-st-variant sm:col-span-1 sm:w-12"
                 >
                   <MinusIcon className="size-5" />
                 </button>
@@ -150,7 +150,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
           <button
             type="button"
             onClick={() => setLines((ls) => [...ls, newLine()])}
-            className="flex h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-ink/40 font-bold text-ink hover:border-ink"
+            className="flex h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-st-outline font-bold text-st-on hover:border-st-primary"
           >
             <PlusIcon className="size-5" />
             {b.addLine}
@@ -167,30 +167,30 @@ export function BillMaker({ lang }: { lang: Lang }) {
 
         {/* Bill preview: this is what prints. */}
         <div className="self-start">
-          <article id="bill-sheet" className="rounded-2xl border border-line bg-white p-6 shadow-[0_18px_40px_-18px_rgba(19,19,19,0.25)]">
-            <header className="flex items-start justify-between gap-4 border-b-2 border-ink pb-4">
+          <article id="bill-sheet" className="rounded-2xl border border-st-outline-v bg-white p-6 shadow-[0_18px_40px_-18px_rgba(19,19,19,0.25)]">
+            <header className="flex items-start justify-between gap-4 border-b-2 border-st-primary pb-4">
               <div>
                 <Logo className="text-[14px]" />
-                <p className="latin mt-2 text-sm text-muted">{BUSINESS.phoneDisplay}</p>
+                <p className="latin mt-2 text-sm text-st-variant">{BUSINESS.phoneDisplay}</p>
               </div>
               <div className="text-end">
-                <p className="text-xl font-black text-ink">{b.heading}</p>
-                <p className="latin text-sm text-muted">{date}</p>
-                <p className={`mt-1 inline-block rounded-md px-2 py-0.5 text-xs font-bold ${type === "cash" ? "bg-green-wash text-green" : "bg-orange-wash text-orange-press"}`}>
+                <p className="text-xl font-black text-st-on">{b.heading}</p>
+                <p className="latin text-sm text-st-variant">{date}</p>
+                <p className={`mt-1 inline-block rounded-md px-2 py-0.5 text-xs font-bold ${type === "cash" ? "bg-st-primary-fixed text-st-primary-c" : "bg-st-secondary-fixed text-st-secondary"}`}>
                   {type === "cash" ? b.cash : b.credit}
                 </p>
               </div>
             </header>
             {(customer || phone) && (
               <p className="mt-3 text-sm">
-                <span className="text-muted">{b.customer}: </span>
-                <span className="font-bold text-ink">{customer}</span>
-                {phone && <span className="latin text-muted"> · {phone}</span>}
+                <span className="text-st-variant">{b.customer}: </span>
+                <span className="font-bold text-st-on">{customer}</span>
+                {phone && <span className="latin text-st-variant"> · {phone}</span>}
               </p>
             )}
             <table className="mt-4 w-full text-sm">
               <thead>
-                <tr className="border-b border-line text-muted">
+                <tr className="border-b border-st-outline-v text-st-variant">
                   <th className="py-2 text-start font-semibold">{b.item}</th>
                   <th className="py-2 text-end font-semibold">{b.qty}</th>
                   <th className="py-2 text-end font-semibold">{b.rate}</th>
@@ -199,8 +199,8 @@ export function BillMaker({ lang }: { lang: Lang }) {
               </thead>
               <tbody>
                 {lines.map((l) => (
-                  <tr key={l.key} className="border-b border-sand">
-                    <td className="py-2 font-semibold text-ink">{itemName(l)}</td>
+                  <tr key={l.key} className="border-b border-st-low">
+                    <td className="py-2 font-semibold text-st-on">{itemName(l)}</td>
                     <td className="latin py-2 text-end">{num(l.qty)}</td>
                     <td className="latin py-2 text-end">{num(l.rate).toLocaleString("en-PK")}</td>
                     <td className="latin py-2 text-end font-bold">{amount(l).toLocaleString("en-PK")}</td>
@@ -210,19 +210,19 @@ export function BillMaker({ lang }: { lang: Lang }) {
             </table>
             <dl className="mt-4 grid gap-1 text-sm">
               <div className="flex justify-between">
-                <dt className="font-bold text-ink">{b.total}</dt>
-                <dd className="latin text-2xl font-black text-ink">{formatRs(total)}</dd>
+                <dt className="font-bold text-st-on">{b.total}</dt>
+                <dd className="latin text-2xl font-black text-st-on">{formatRs(total)}</dd>
               </div>
-              <div className="flex justify-between text-muted">
+              <div className="flex justify-between text-st-variant">
                 <dt>{b.paid}</dt>
                 <dd className="latin font-bold">{formatRs(received)}</dd>
               </div>
-              <div className={`flex justify-between ${balance > 0 ? "text-orange-press" : "text-green"}`}>
+              <div className={`flex justify-between ${balance > 0 ? "text-st-secondary" : "text-st-primary-c"}`}>
                 <dt className="font-bold">{b.balance}</dt>
                 <dd className="latin text-lg font-extrabold">{formatRs(balance)}</dd>
               </div>
             </dl>
-            <p className="mt-5 border-t border-dashed border-line pt-3 text-center text-sm text-muted">{b.thanks}</p>
+            <p className="mt-5 border-t border-dashed border-st-outline-v pt-3 text-center text-sm text-st-variant">{b.thanks}</p>
           </article>
 
           <div className="no-print mt-4 grid grid-cols-2 gap-3">
@@ -230,7 +230,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
               href={waTarget.length >= 11 ? `https://wa.me/${waTarget}?text=${encodeURIComponent(shareText)}` : whatsappLink(shareText)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-green font-bold text-white hover:bg-green-deep"
+              className="flex h-12 items-center justify-center gap-2 rounded-xl bg-st-primary font-bold text-white hover:bg-st-primary-c"
             >
               <WhatsAppIcon className="size-5" />
               {t.common.share}
@@ -238,7 +238,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
             <button
               type="button"
               onClick={printBill}
-              className="flex h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-ink font-bold text-ink hover:bg-sand"
+              className="flex h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-st-primary font-bold text-st-on hover:bg-st-low"
             >
               <PrintIcon className="size-5" />
               {t.common.print}
@@ -269,14 +269,14 @@ function TextField({
 }) {
   return (
     <label className="block">
-      <span className="block text-sm font-semibold text-ink-soft ur-tight">{label}</span>
+      <span className="block text-sm font-semibold text-st-variant ur-tight">{label}</span>
       <input
         type={type}
         inputMode={inputMode}
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={`mt-1.5 h-12 w-full min-w-0 rounded-xl border border-[#cfc8bc] bg-white px-3 text-lg text-ink focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange ${latin ? "latin" : ""}`}
+        className={`mt-1.5 h-12 w-full min-w-0 rounded-xl border border-st-outline-v bg-white px-3 text-lg text-st-on focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary ${latin ? "latin" : ""}`}
       />
     </label>
   );

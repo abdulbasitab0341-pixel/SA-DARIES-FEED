@@ -50,12 +50,12 @@ export function MatCalculator({ lang }: { lang: Lang }) {
               <ResultRow label={t.mat.mats} value={count.toLocaleString("en-PK")} />
               <ResultRow label={t.mat.cost} value={formatRs(cost)} strong />
             </dl>
-            <p className="mt-2 text-xs text-muted ur-tight">{t.mat.note}</p>
+            <p className="mt-2 text-xs text-st-variant ur-tight">{t.mat.note}</p>
             <a
               href={whatsappLink(message)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex h-12 items-center justify-center gap-2 rounded-xl bg-green font-bold text-white hover:bg-green-deep"
+              className="mt-4 flex h-12 items-center justify-center gap-2 rounded-xl bg-st-primary font-bold text-white hover:bg-st-primary-c"
             >
               <WhatsAppIcon className="size-5" />
               {t.common.order}

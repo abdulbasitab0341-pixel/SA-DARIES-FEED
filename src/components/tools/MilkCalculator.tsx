@@ -30,7 +30,7 @@ export function MilkCalculator({ lang }: { lang: Lang }) {
       result={
         ready ? (
           <>
-            <div className="grid grid-cols-[1fr_auto_auto] gap-x-5 text-sm text-muted">
+            <div className="grid grid-cols-[1fr_auto_auto] gap-x-5 text-sm text-st-variant">
               <span />
               <span className="text-end ur-tight">{t.common.perDay}</span>
               <span className="text-end ur-tight">{t.common.perMonth}</span>
@@ -41,22 +41,22 @@ export function MilkCalculator({ lang }: { lang: Lang }) {
                 { label: t.milk.feedCost, d: feedDay },
               ].map((r) => (
                 <div key={r.label} className="grid grid-cols-[1fr_auto_auto] items-baseline gap-x-5 py-2.5">
-                  <dt className="text-sm text-muted ur-tight">{r.label}</dt>
-                  <dd className="latin text-end text-lg font-bold text-ink">{round(r.d)}</dd>
-                  <dd className="latin text-end text-lg font-extrabold text-ink">{round(r.d * 30)}</dd>
+                  <dt className="text-sm text-st-variant ur-tight">{r.label}</dt>
+                  <dd className="latin text-end text-lg font-bold text-st-on">{round(r.d)}</dd>
+                  <dd className="latin text-end text-lg font-extrabold text-st-on">{round(r.d * 30)}</dd>
                 </div>
               ))}
-              <div className="grid grid-cols-[1fr_auto_auto] items-baseline gap-x-5 border-t-2 border-ink pt-3">
-                <dt className="text-sm font-bold text-ink ur-tight">{t.milk.balance}</dt>
-                <dd className={`latin text-end text-lg font-bold ${balanceDay >= 0 ? "text-green" : "text-[#c0261b]"}`}>
+              <div className="grid grid-cols-[1fr_auto_auto] items-baseline gap-x-5 border-t-2 border-st-primary pt-3">
+                <dt className="text-sm font-bold text-st-on ur-tight">{t.milk.balance}</dt>
+                <dd className={`latin text-end text-lg font-bold ${balanceDay >= 0 ? "text-st-primary-c" : "text-st-error"}`}>
                   {round(balanceDay)}
                 </dd>
-                <dd className={`latin text-end text-2xl font-black ${balanceDay >= 0 ? "text-green" : "text-[#c0261b]"}`}>
+                <dd className={`latin text-end text-2xl font-black ${balanceDay >= 0 ? "text-st-primary-c" : "text-st-error"}`}>
                   {round(balanceDay * 30)}
                 </dd>
               </div>
             </dl>
-            <p className="mt-4 text-xs text-muted ur-tight">{t.milk.note}</p>
+            <p className="mt-4 text-xs text-st-variant ur-tight">{t.milk.note}</p>
           </>
         ) : (
           <EmptyResult text={t.common.fill} />
