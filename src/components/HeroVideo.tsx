@@ -2,9 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-// Full-bleed farm footage behind the hero. The 7 MB video only loads on wide
-// screens with motion allowed and no data-saver; everyone else sees the photo.
-export function HeroVideo({ src, poster }: { src: string; poster: string }) {
+// Full-bleed farm footage behind the hero. The video only loads on wide
+// screens with motion allowed and no data-saver; everyone else sees the
+// optimised hero photo underneath. No poster: that photo already shows
+// through until the first frame plays, so phones never download it twice.
+export function HeroVideo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -21,7 +23,6 @@ export function HeroVideo({ src, poster }: { src: string; poster: string }) {
   return (
     <video
       ref={ref}
-      poster={poster}
       muted
       loop
       playsInline

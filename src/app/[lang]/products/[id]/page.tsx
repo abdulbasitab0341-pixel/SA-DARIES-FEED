@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <ArrowIcon className="size-4 ltr:rotate-180" />
                 {t.product.all}
               </Link>
-              <div className="relative mx-auto mt-2 flex h-[25rem] max-w-md items-center justify-center sm:h-[30rem]">
+              <div data-drop className="relative mx-auto mt-2 flex h-[25rem] max-w-md items-center justify-center sm:h-[30rem]">
                 <div aria-hidden className="after-drop absolute aspect-square w-[85%] rounded-full border border-dashed border-white/20" />
                 {p.kg && (
                   <div aria-hidden className="after-drop absolute inset-y-[12%] right-1 border-r border-white/25">

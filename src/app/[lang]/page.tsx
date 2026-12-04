@@ -22,11 +22,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const tools = TOOLS_TEXT[lang];
 
   const clips = [
-    { src: "/media/feeding.mp4", title: t.videos.clips[0] },
-    { src: "/media/mill.mp4", title: t.videos.clips[1] },
-    { src: "/media/promo-vertical.mp4", title: t.videos.clips[2], tall: true },
-    { src: "/media/story-buffalo.mp4", title: t.videos.clips[3] },
-    { src: "/media/story-mill.mp4", title: t.videos.clips[4] },
+    { src: "/media/feeding.mp4", poster: "/media/posters/feeding.jpg", title: t.videos.clips[0] },
+    { src: "/media/mill.mp4", poster: "/media/posters/mill.jpg", title: t.videos.clips[1] },
+    { src: "/media/promo-vertical.mp4", poster: "/media/posters/promo-vertical.jpg", title: t.videos.clips[2], tall: true },
+    { src: "/media/story-buffalo.mp4", poster: "/media/posters/story-buffalo.jpg", title: t.videos.clips[3] },
+    { src: "/media/story-mill.mp4", poster: "/media/posters/story-mill.jpg", title: t.videos.clips[4] },
   ];
 
   return (
@@ -46,7 +46,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             className="-z-20 object-cover"
           />
           <div className="absolute inset-0 -z-20">
-            <HeroVideo src="/media/feeding.mp4" poster="/brand/farm-wall.jpg" />
+            <HeroVideo src="/media/feeding.mp4" />
           </div>
           <div
             aria-hidden
@@ -63,7 +63,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </div>
               {/* Phones: the bori drops into the hero as the page opens. */}
               <div className="mt-4 flex justify-center lg:hidden">
-                <BoriDrop product={PRODUCTS[0]} alt={PRODUCTS[0].name[lang]} priority className="h-72" sizes="60vw" />
+                <BoriDrop product={PRODUCTS[0]} alt={PRODUCTS[0].name[lang]} priority className="h-72" />
               </div>
               <p className="mt-6 max-w-[46ch] text-lg text-white/80">{t.hero.lead}</p>
               <a href={`tel:${BUSINESS.phoneTel}`} className="group mt-9 inline-flex items-center gap-4 rounded-2xl">

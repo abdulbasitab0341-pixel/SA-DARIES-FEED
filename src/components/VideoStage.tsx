@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-export type Clip = { src: string; title: string; tall?: boolean };
+export type Clip = { src: string; poster: string; title: string; tall?: boolean };
 
 // One big screen, a reel of clips beside it. Nothing downloads until played.
 export function VideoStage({ clips, playLabel }: { clips: Clip[]; playLabel: string }) {
@@ -23,8 +23,9 @@ export function VideoStage({ clips, playLabel }: { clips: Clip[]; playLabel: str
           ref={ref}
           controls
           playsInline
-          preload="metadata"
-          src={`${clip.src}#t=2`}
+          preload="none"
+          poster={clip.poster}
+          src={clip.src}
           aria-label={`${playLabel}: ${clip.title}`}
           className={`mx-auto w-full ${clip.tall ? "aspect-video object-contain" : "aspect-video object-cover"}`}
         />
