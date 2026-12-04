@@ -104,7 +104,7 @@ const ur = {
   hero: {
     title: "ڈیری فارمنگ کا قابلِ اعتماد ساتھی",
     tagline: "معیاری فیڈ، صحت مند ریوڑ",
-    lead: "SA Dairies & Feeds کراچی میں ڈیری فارمرز کو دودھ اور گوشت بڑھانے والی فیڈ، اور مضبوط کاؤ میٹ فراہم کرتا ہے — براہ راست واٹس ایپ پر آرڈر کریں۔",
+    lead: "SA Dairies & Feeds ڈیری فارمرز کو دودھ اور گوشت بڑھانے والی فیڈ، اور مضبوط کاؤ میٹ فراہم کرتا ہے — براہ راست واٹس ایپ پر آرڈر کریں۔",
     call: "کال کریں",
   },
   slip: {
@@ -150,12 +150,12 @@ const ur = {
   },
   why: {
     title: "ہم پر اعتماد کیوں کریں؟",
-    lead: "ہم کراچی کے ڈیری فارمرز کی روزمرہ ضروریات کو سمجھتے ہیں۔",
+    lead: "ہم ڈیری فارمرز کی روزمرہ ضروریات کو سمجھتے ہیں۔",
     items: [
       { t: "معیاری اجزاء", d: "ہر بوری میں متوازن اور جانچی ہوئی ترکیب۔" },
       { t: "مناسب قیمت", d: "مارکیٹ ریٹ کے مطابق شفاف قیمتیں، کوئی چھپی ہوئی لاگت نہیں۔" },
       { t: "واٹس ایپ آرڈر", d: "گھر بیٹھے آرڈر کریں، تصدیق فوراً ملے گی۔" },
-      { t: "بروقت ترسیل", d: "کراچی کے اندر تیز اور قابلِ بھروسہ ڈلیوری۔" },
+      { t: "بروقت ترسیل", d: "تیز اور قابلِ بھروسہ ڈلیوری۔" },
     ],
   },
   videos: {
@@ -200,7 +200,7 @@ const en: typeof ur = {
   hero: {
     title: "Your trusted partner in dairy farming",
     tagline: "Quality Feed, Healthy Herds",
-    lead: "SA Dairies & Feeds supplies Karachi dairy farmers with feed that raises milk and meat, and strong cow mats. Order directly on WhatsApp.",
+    lead: "SA Dairies & Feeds supplies dairy farmers with feed that raises milk and meat, and strong cow mats. Order directly on WhatsApp.",
     call: "Call",
   },
   slip: {
@@ -246,12 +246,12 @@ const en: typeof ur = {
   },
   why: {
     title: "Why farmers trust us",
-    lead: "We understand the daily needs of Karachi's dairy farmers.",
+    lead: "We understand the daily needs of dairy farmers.",
     items: [
       { t: "Quality ingredients", d: "A balanced, tested mix in every bag." },
       { t: "Fair prices", d: "Transparent prices in line with the market, no hidden costs." },
       { t: "WhatsApp ordering", d: "Order from home and get a quick confirmation." },
-      { t: "On-time delivery", d: "Fast, dependable delivery across Karachi." },
+      { t: "On-time delivery", d: "Fast, dependable delivery." },
     ],
   },
   videos: {

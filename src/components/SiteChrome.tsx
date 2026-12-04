@@ -1,41 +1,45 @@
 import Link from "next/link";
 import { BUSINESS, DICT, whatsappLink, type Lang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
-import { PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
+import { HOME_TEXT } from "@/lib/home-text";
+import { PhoneIcon, WhatsAppIcon } from "./Icons";
 import { Logo } from "./Logo";
+import { MenuButton } from "./MenuButton";
 
+// Slim header: logo, language, and either the links (wide screens) or a menu
+// button (phones).
 export function SiteHeader({ lang, path = "" }: { lang: Lang; path?: string }) {
   const t = DICT[lang];
+  const h = HOME_TEXT[lang];
   const other: Lang = lang === "ur" ? "en" : "ur";
-  const navLink =
-    "shrink-0 rounded-lg px-3 py-1.5 font-semibold text-ink-soft hover:bg-sand hover:text-ink";
+  const links = [
+    { href: `/${lang}`, label: h.menu.home },
+    { href: `/${lang}#products`, label: t.nav.products },
+    { href: `/${lang}/order`, label: h.menu.order },
+    { href: `/${lang}/rates`, label: t.nav.rates },
+    { href: `/${lang}/tools`, label: TOOLS_TEXT[lang].nav },
+    { href: `/${lang}#contact`, label: t.nav.contact },
+  ];
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6 md:h-[4.5rem]">
+    <header className="no-print sticky top-0 z-30 bg-cc-cream/85 backdrop-blur-md">
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6 md:h-[4.5rem]">
         <Link href={`/${lang}`} className="rounded-lg" aria-label={BUSINESS.name}>
-          <Logo className="text-[15px] md:text-[17px]" />
+          <Logo className="text-[14px] md:text-[16px]" />
         </Link>
 
-        <nav className="ms-auto hidden items-center gap-1 text-[15px] md:flex">
-          <Link href={`/${lang}#products`} className={navLink}>
-            {t.nav.products}
-          </Link>
-          <Link href={`/${lang}/rates`} className={navLink}>
-            {t.nav.rates}
-          </Link>
-          <Link href={`/${lang}/tools`} className={navLink}>
-            {TOOLS_TEXT[lang].nav}
-          </Link>
-          <Link href={`/${lang}#contact`} className={navLink}>
-            {t.nav.contact}
-          </Link>
+        <nav className="ms-auto hidden items-center gap-1 rounded-full bg-white/70 p-1 text-[15px] md:flex">
+          {links.slice(1).map((l) => (
+            <Link key={l.href} href={l.href} className="rounded-full px-3.5 py-1.5 font-semibold text-cc-green transition-colors hover:bg-cc-mint">
+              {l.label}
+            </Link>
+          ))}
         </nav>
 
         <Link
           href={`/${other}${path}`}
           hrefLang={other}
           lang={other}
-          className="ms-auto rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-ink hover:border-ink md:ms-0"
+          className="ms-auto grid h-10 place-items-center rounded-full border border-cc-line bg-white px-4 text-sm font-semibold text-cc-green hover:border-cc-green md:ms-0"
         >
           {t.switchTo}
         </Link>
@@ -44,26 +48,18 @@ export function SiteHeader({ lang, path = "" }: { lang: Lang; path?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.whatsappCta}
-          className="flex h-10 items-center gap-2 rounded-xl bg-green px-3 text-sm font-bold text-white hover:bg-green-deep"
+          className="hidden h-10 items-center gap-2 rounded-full bg-cc-green px-4 text-sm font-bold text-white hover:bg-cc-green-2 md:flex"
         >
           <WhatsAppIcon className="size-5" />
-          <span className="hidden sm:inline">{t.whatsappCta}</span>
+          {t.whatsappCta}
         </a>
+        <MenuButton
+          links={links}
+          openLabel={h.menu.open}
+          closeLabel={h.menu.close}
+          whatsapp={{ href: whatsappLink(), label: t.whatsappCta }}
+        />
       </div>
-      <nav className="flex gap-1 overflow-x-auto px-3 pb-2 text-sm md:hidden">
-        <Link href={`/${lang}#products`} className={navLink}>
-          {t.nav.products}
-        </Link>
-        <Link href={`/${lang}/rates`} className={navLink}>
-          {t.nav.rates}
-        </Link>
-        <Link href={`/${lang}/tools`} className={navLink}>
-          {TOOLS_TEXT[lang].nav}
-        </Link>
-        <Link href={`/${lang}#contact`} className={navLink}>
-          {t.nav.contact}
-        </Link>
-      </nav>
     </header>
   );
 }
@@ -103,13 +99,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               <a href={`tel:${BUSINESS.phoneTel}`} className="hover:text-orange-hi">
                 {BUSINESS.phoneDisplay}
               </a>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-white/60">{t.contact.city}</dt>
-            <dd className="mt-1 flex items-center gap-2 text-xl font-bold">
-              <PinIcon className="size-5 text-orange" />
-              {BUSINESS.city[lang]}
             </dd>
           </div>
         </dl>

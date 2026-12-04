@@ -1,26 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BUSINESS, DICT, isLang } from "@/lib/site";
+import { BUSINESS, DICT, isLang, whatsappLink } from "@/lib/site";
+import { HOME_TEXT } from "@/lib/home-text";
 import { getCatalog } from "@/lib/catalog";
-import { TOOLS_TEXT } from "@/lib/tools-text";
-import { OrderSlip } from "@/components/OrderSlip";
 import { ProductCards } from "@/components/ProductCards";
 import { BoriDrop } from "@/components/BoriDrop";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { ArrowIcon, PhoneIcon } from "@/components/Icons";
-import { Wave } from "@/components/Logo";
+import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { HeroVideo } from "@/components/HeroVideo";
-import { Ticker } from "@/components/Ticker";
 import { VideoStage } from "@/components/VideoStage";
-import signWall from "../../../public/brand/sign-wall.jpg";
-import farmWall from "../../../public/brand/farm-wall.jpg";
 
+const WHY_ICONS = ["🌾", "💰", "💬", "🚚"];
+
+// Home page, 2026 redesign (CowCare / Milko look): a rounded farm hero with
+// the bori dropping in, why-us cards, best-selling feeds, videos, how to
+// order, a help box, and an order bar pinned to the bottom on phones.
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = DICT[lang];
-  const tools = TOOLS_TEXT[lang];
+  const h = HOME_TEXT[lang];
   const feed = (await getCatalog()).products[0];
 
   const clips = [
@@ -30,184 +30,139 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     { src: "/media/story-buffalo.mp4", poster: "/media/posters/story-buffalo.jpg", title: t.videos.clips[3] },
     { src: "/media/story-mill.mp4", poster: "/media/posters/story-mill.jpg", title: t.videos.clips[4] },
   ];
+  const heading =
+    "text-[1.6rem] font-bold leading-[1.8] text-cc-green sm:text-4xl [html[lang=en]_&]:font-extrabold [html[lang=en]_&]:leading-tight [html[lang=en]_&]:tracking-[-0.02em]";
 
   return (
-    <>
+    <div className="bg-cc-cream text-[#16211b]">
       <SiteHeader lang={lang} />
 
       <main>
-        {/* HERO — the farm at golden hour, the promise, and the working order slip. */}
-        <section className="relative isolate overflow-hidden bg-ink text-white">
-          <Image
-            src={farmWall}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            placeholder="blur"
-            className="-z-20 object-cover"
-          />
-          <div className="absolute inset-0 -z-20">
-            <HeroVideo src="/media/feeding.mp4" />
-          </div>
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(19,19,19,0.94)_0%,rgba(19,19,19,0.78)_45%,rgba(19,19,19,0.35)_100%)] rtl:bg-[linear-gradient(-100deg,rgba(19,19,19,0.94)_0%,rgba(19,19,19,0.78)_45%,rgba(19,19,19,0.35)_100%)]"
-          />
-          <div className="mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-20">
-            <div>
-              <h1 className="max-w-[12ch] text-[2.9rem] font-black leading-[0.98] tracking-[-0.04em] sm:text-7xl lg:text-[5.6rem] [html[lang=ur]_&]:max-w-[13ch] [html[lang=ur]_&]:text-[2.6rem] [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.55] [html[lang=ur]_&]:tracking-normal sm:[html[lang=ur]_&]:text-6xl lg:[html[lang=ur]_&]:text-[4.2rem]">
-                {t.hero.title}
-              </h1>
-              <div className="mt-6 flex items-center gap-4">
-                <Wave className="wave-in h-10 w-28 shrink-0 rtl:-scale-x-100 sm:h-12 sm:w-36" />
-                <p className="text-xl font-extrabold text-orange-hi sm:text-2xl">{t.hero.tagline}</p>
-              </div>
-              {/* Phones: the bori drops into the hero as the page opens. */}
-              <div className="mt-4 flex justify-center lg:hidden">
-                <BoriDrop product={feed} alt={feed.name[lang]} priority className="h-72" />
-              </div>
-              <p className="mt-6 max-w-[46ch] text-lg text-white/80">{t.hero.lead}</p>
-              <a href={`tel:${BUSINESS.phoneTel}`} className="group mt-9 inline-flex items-center gap-4 rounded-2xl">
-                <span className="grid size-14 place-items-center rounded-full bg-orange text-ink transition-transform duration-300 group-hover:scale-105">
-                  <PhoneIcon className="size-6" />
-                </span>
-                <span>
-                  <span className="block text-sm text-white/60">{t.contact.phone}</span>
-                  <span className="latin block text-3xl font-black tracking-tight sm:text-4xl">{BUSINESS.phoneDisplay}</span>
-                </span>
-              </a>
+        {/* HERO */}
+        <section className="px-3 pt-1.5 sm:px-6">
+          <div className="card-in relative isolate mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] text-white lg:rounded-[2.25rem]">
+            <div className="ken-burns absolute inset-0 -z-20">
+              <Image src="/media/posters/mill.jpg" alt="" fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover object-[center_30%]" />
             </div>
-            <div id="order" className="scroll-mt-24">
-              <OrderSlip lang={lang} />
+            <div className="absolute inset-0 -z-20 hidden lg:block">
+              <HeroVideo src="/media/feeding.mp4" />
+            </div>
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(22_59_38/0.92)_0%,rgb(22_59_38/0.72)_42%,rgb(22_59_38/0.15)_70%,rgb(22_59_38/0.55)_100%)] lg:bg-[linear-gradient(90deg,rgb(22_59_38/0.25)_0%,rgb(22_59_38/0.75)_55%,rgb(22_59_38/0.94)_100%)] lg:rtl:bg-[linear-gradient(270deg,rgb(22_59_38/0.25)_0%,rgb(22_59_38/0.75)_55%,rgb(22_59_38/0.94)_100%)]"
+            />
+            <div className="grid px-5 pt-7 sm:px-10 lg:min-h-[36rem] lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-6 lg:px-14 lg:py-10">
+              <div>
+                <h1 className="rise text-[2.15rem] font-bold leading-[1.75] sm:text-5xl lg:text-6xl [html[lang=en]_&]:font-extrabold [html[lang=en]_&]:leading-[1.08] [html[lang=en]_&]:tracking-[-0.03em]" style={{ "--d": "250ms" } as React.CSSProperties}>
+                  {h.hero.a}
+                  <br />
+                  <em className="not-italic text-cc-yellow">{h.hero.em}</em> {h.hero.b}
+                </h1>
+                <p className="rise mt-2 max-w-[34ch] text-[0.95rem] text-white/85 sm:text-lg" style={{ "--d": "400ms" } as React.CSSProperties}>
+                  {h.hero.lead}
+                </p>
+                <a
+                  href={whatsappLink(t.order.msg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rise shine mt-5 inline-flex h-[3.25rem] items-center gap-2 rounded-full bg-cc-yellow px-6 text-[0.95rem] font-bold text-cc-green transition-transform hover:scale-[1.03] sm:text-lg"
+                  style={{ "--d": "550ms" } as React.CSSProperties}
+                >
+                  <WhatsAppIcon className="size-5" />
+                  {h.hero.cta}
+                </a>
+              </div>
+              <div className="flex justify-center pb-4 pt-2 lg:pb-0">
+                <BoriDrop product={feed} alt={feed.name[lang]} priority className="h-[19rem] sm:h-[24rem] lg:h-[30rem]" />
+              </div>
             </div>
           </div>
         </section>
 
-        <Ticker lang={lang} />
+        {/* WHY */}
+        <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-20">
+          <h2 className={heading}>{h.why.title}</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-4">
+            {t.why.items.map((w, i) => (
+              <li key={w.t} className="lift rounded-[1.1rem] border border-cc-line bg-white p-3.5 lg:p-5">
+                <span aria-hidden className="grid size-10 place-items-center rounded-xl bg-cc-mint text-lg">
+                  {WHY_ICONS[i]}
+                </span>
+                <h3 className="mt-2 text-[0.95rem] font-bold text-cc-green [html[lang=ur]_&]:leading-[1.9]">{w.t}</h3>
+                <p className="text-xs text-cc-muted ur-tight sm:text-sm">{w.d}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        {/* PRODUCTS — the catalogue as tall colour cards. */}
-        <section id="products" className="scroll-mt-20 bg-sand">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 pb-12 pt-20 sm:px-6 lg:pt-28">
-            <div>
-              <h2 className="text-4xl font-black tracking-[-0.03em] text-ink sm:text-6xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:tracking-normal">
-                {t.products.title}
-              </h2>
-              <p className="mt-3 max-w-[52ch] text-lg text-muted">{t.products.lead}</p>
+        {/* PRODUCTS */}
+        <section id="products" className="mt-12 scroll-mt-20 rounded-t-[2rem] bg-cc-beige lg:mt-20 lg:rounded-t-[3rem]">
+          <div className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:pb-20 lg:pt-16">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className={heading}>{h.products.title}</h2>
+                <p className="text-sm text-cc-muted sm:text-base">{h.products.lead}</p>
+              </div>
+              <Link href={`/${lang}/order`} className="hidden h-11 items-center rounded-full bg-cc-green px-5 font-bold text-white hover:bg-cc-green-2 md:flex">
+                {h.menu.order}
+              </Link>
             </div>
-            <Link
-              href={`/${lang}/rates`}
-              className="flex items-center gap-2 rounded-lg font-bold text-ink underline decoration-orange decoration-[3px] underline-offset-[6px] hover:text-orange-press"
-            >
-              {t.nav.rates}
-              <ArrowIcon className="size-5 rtl:-scale-x-100" />
-            </Link>
-          </div>
-          <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:pb-28">
-            <ProductCards lang={lang} />
+            <div className="mt-5">
+              <ProductCards lang={lang} />
+            </div>
           </div>
         </section>
 
         {/* VIDEOS */}
-        <section className="bg-ink text-white">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-              <h2 className="max-w-[16ch] text-4xl font-black tracking-[-0.03em] sm:text-6xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:tracking-normal">
-                {t.videos.title}
-              </h2>
+        <section className="bg-cc-green text-white">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="text-[1.6rem] font-bold leading-[1.8] sm:text-4xl [html[lang=en]_&]:font-extrabold [html[lang=en]_&]:leading-tight">{t.videos.title}</h2>
               <p className="max-w-[40ch] text-white/70">{t.videos.lead}</p>
             </div>
             <VideoStage clips={clips} playLabel={t.videos.play} />
           </div>
         </section>
 
-        {/* HOW TO ORDER — three moves, numbers at display size. */}
-        <section className="bg-sand">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-            <h2 className="text-4xl font-black tracking-[-0.03em] text-ink sm:text-5xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:tracking-normal">
-              {t.steps.title}
-            </h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-              {t.steps.items.map((step, i) => (
-                <li key={step} className="border-t-[3px] border-ink pt-5">
-                  <span className="latin block text-7xl font-black leading-none tracking-[-0.05em] text-orange sm:text-8xl">
-                    {i + 1}
-                  </span>
-                  <p className="mt-4 max-w-[22ch] text-xl font-bold text-ink">{step}</p>
-                </li>
-              ))}
-            </ol>
-            <a
-              href="#order"
-              className="mt-12 inline-flex h-14 items-center gap-3 rounded-xl bg-ink px-7 text-lg font-bold text-white hover:bg-ink-soft"
-            >
-              {t.slip.title}
-              <ArrowIcon className="size-5 -rotate-90" />
-            </a>
-          </div>
+        {/* HOW TO ORDER */}
+        <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:pt-20">
+          <h2 className={heading}>{h.steps.title}</h2>
+          <ol className="mt-4 grid gap-3 rounded-[1.5rem] bg-white p-4 sm:p-6 md:grid-cols-3">
+            {h.steps.items.map((s, i) => (
+              <li key={s.t} className="flex items-center gap-3">
+                <span className="latin grid size-12 shrink-0 place-items-center rounded-full bg-cc-mint text-lg font-extrabold text-cc-green">{i + 1}</span>
+                <span>
+                  <span className="block font-bold text-cc-green [html[lang=ur]_&]:leading-[1.9]">{s.t}</span>
+                  <span className="block text-xs text-cc-muted ur-tight sm:text-sm">{s.d}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* WHY US — beside the brand on the farm wall. */}
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:py-28">
-          <div>
-            <h2 className="text-4xl font-black tracking-[-0.03em] text-ink sm:text-5xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:tracking-normal">
-              {t.why.title}
-            </h2>
-            <p className="mt-4 max-w-[40ch] text-lg text-muted">{t.why.lead}</p>
-            <dl className="mt-10 grid gap-x-10 sm:grid-cols-2">
-              {t.why.items.map((item) => (
-                <div key={item.t} className="border-t-[3px] border-orange py-5">
-                  <dt className="text-xl font-extrabold text-ink">{item.t}</dt>
-                  <dd className="mt-1.5 text-muted">{item.d}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
-              <Image
-                src={signWall}
-                alt="SA Dairies — Dairies & Feeds sign on a farm wall, with milk cans and cattle"
-                fill
-                sizes="(min-width: 1024px) 580px, 100vw"
-                placeholder="blur"
-                className="object-cover"
-              />
-            </div>
-            <div aria-hidden className="absolute -bottom-4 inset-x-10 h-4 rounded-b-xl bg-orange" />
-          </div>
-        </section>
-
-        {/* TOOLS — a dark band of four big links. */}
-        <section className="bg-green-deep text-white">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.3fr] lg:items-center lg:py-24">
+        {/* HELP */}
+        <section className="mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 lg:pb-20 lg:pt-20">
+          <div className="grid gap-5 rounded-[1.75rem] bg-cc-green p-5 text-white sm:p-8 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
-              <h2 className="text-4xl font-black tracking-[-0.03em] sm:text-5xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:tracking-normal">
-                {t.toolsBand.title}
-              </h2>
-              <p className="mt-4 max-w-[40ch] text-lg text-white/75">{t.toolsBand.lead}</p>
+              <h2 className="text-[1.6rem] font-bold leading-[1.8] sm:text-4xl [html[lang=en]_&]:font-extrabold [html[lang=en]_&]:leading-tight">{h.help.title}</h2>
+              <p className="text-sm text-[#b9d3c2] sm:text-base">{h.help.lead}</p>
             </div>
-            <ul className="divide-y divide-white/15 border-y border-white/15">
+            <ul className="grid gap-2.5">
               {[
-                { id: "balance", label: tools.balance.title, sub: tools.balance.lead },
-                { id: "feed", label: tools.feed.title, sub: tools.feed.lead },
-                { id: "mats", label: tools.mat.title, sub: tools.mat.lead },
-                { id: "milk", label: tools.milk.title, sub: tools.milk.lead },
-                { id: "bill", label: tools.bill.title, sub: tools.bill.lead },
+                { href: `tel:${BUSINESS.phoneTel}`, icon: <PhoneIcon className="size-4" />, label: h.help.call, extra: BUSINESS.phoneDisplay },
+                { href: whatsappLink(), icon: <WhatsAppIcon className="size-4" />, label: h.help.ask, ext: true },
+                { href: `/${lang}/tools#balance`, icon: <span aria-hidden>🧮</span>, label: h.help.tool },
               ].map((x) => (
-                <li key={x.id}>
-                  <Link
-                    href={`/${lang}/tools#${x.id}`}
-                    className="group flex items-center justify-between gap-6 py-5 transition-colors hover:text-orange-hi"
+                <li key={x.label}>
+                  <a
+                    href={x.href}
+                    {...(x.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.07] px-3 py-2.5 transition-colors hover:bg-white/[0.14]"
                   >
-                    <span>
-                      <span className="block text-xl font-extrabold sm:text-2xl">{x.label}</span>
-                      <span className="mt-1 block text-sm text-white/65">{x.sub}</span>
-                    </span>
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/25 transition-all group-hover:border-orange group-hover:bg-orange group-hover:text-ink">
-                      <ArrowIcon className="size-5 rtl:-scale-x-100" />
-                    </span>
-                  </Link>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-cc-yellow text-cc-green">{x.icon}</span>
+                    <span className="font-semibold ur-tight">{x.label}</span>
+                    {x.extra && <span className="latin font-bold">{x.extra}</span>}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -216,6 +171,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </main>
 
       <SiteFooter lang={lang} />
-    </>
+
+    </div>
   );
 }

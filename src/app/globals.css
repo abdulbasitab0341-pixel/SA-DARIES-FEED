@@ -17,10 +17,20 @@
   --color-line: #e7e0d5;
   --color-muted: #55524d;
 
-  --font-latin: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-urdu: var(--font-nastaliq), var(--font-montserrat), serif;
+  --font-latin: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), var(--font-poppins), serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* 2026 redesign (CowCare / Milko): forest green, sun yellow, oat beige, cream. */
+  --color-cc-green: #163b26;
+  --color-cc-green-2: #1f5134;
+  --color-cc-mint: #e3efe6;
+  --color-cc-yellow: #facc15;
+  --color-cc-beige: #dad0c3;
+  --color-cc-cream: #f9f3ee;
+  --color-cc-muted: #5d665f;
+  --color-cc-line: #e6ddd1;
 
   /* Tools page: the Google Stitch "Custom Ration" theme. */
   --color-st-primary: #00362a;
@@ -342,5 +352,98 @@ html {
   html,
   body {
     background: #fff;
+  }
+}
+
+/* ---------- 2026 redesign motion ---------- */
+/* Text and cards slide up into place; --d sets the stagger. */
+.rise {
+  animation: rise 900ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+/* Hero card settles in while its photo slowly zooms out. */
+.card-in {
+  animation: card-in 900ms var(--ease-out-expo) both;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.ken-burns {
+  animation: ken-burns 16s ease-out both;
+}
+@keyframes ken-burns {
+  from {
+    transform: scale(1.18);
+  }
+}
+/* A light sweeps across the main button every few seconds. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.65) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shine 3.2s 2s infinite;
+}
+[dir="rtl"] .shine::after {
+  animation-name: shine-rtl;
+}
+@keyframes shine {
+  to {
+    transform: translateX(120%);
+  }
+}
+@keyframes shine-rtl {
+  from {
+    transform: translateX(120%);
+  }
+  to {
+    transform: translateX(-120%);
+  }
+}
+/* The order bar slides up from the bottom of the screen. */
+.bar-up {
+  animation: bar-up 600ms 1800ms var(--ease-out-expo) both;
+}
+@keyframes bar-up {
+  from {
+    transform: translateY(140%);
+  }
+}
+/* Menu drawer. */
+.drawer-in {
+  animation: drawer-in 350ms var(--ease-out-expo) both;
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+/* Cards lift on hover. */
+.lift {
+  transition: transform 300ms var(--ease-out-expo), box-shadow 300ms var(--ease-out-expo);
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -24px rgb(22 59 38 / 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shine::after,
+  .ken-burns {
+    animation: none !important;
   }
 }

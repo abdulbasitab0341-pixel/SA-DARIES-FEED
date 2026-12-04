@@ -1,78 +1,63 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DICT, formatRs, whatsappLink, type Lang } from "@/lib/site";
+import { HOME_TEXT } from "@/lib/home-text";
 import { getCatalog } from "@/lib/catalog";
 import { ProductArt } from "./ProductArt";
 import { WhatsAppIcon } from "./Icons";
 
-// Product catalogue in the "mandi board" style: one tall colour card per
-// product in the brand's bag green, wave orange and logo black.
-const CARD: Record<string, { bg: string; tag: string; price: string; ghost: string; solid: string }> = {
-  "dairy-feed": {
-    bg: "bg-green text-white",
-    tag: "bg-white/15",
-    price: "text-white",
-    ghost: "border-white/70 hover:bg-white/10",
-    solid: "bg-white text-ink hover:bg-orange-wash",
-  },
-  "fatty-fat": {
-    bg: "bg-orange text-ink",
-    tag: "bg-ink/10",
-    price: "text-ink",
-    ghost: "border-ink/70 hover:bg-ink/5",
-    solid: "bg-ink text-white hover:bg-ink-soft",
-  },
-  "cow-mat": {
-    bg: "bg-ink text-white",
-    tag: "bg-white/12",
-    price: "text-orange-hi",
-    ghost: "border-white/60 hover:bg-white/10",
-    solid: "bg-orange text-ink hover:bg-orange-hi",
-  },
-};
-
+// Best-selling feeds: white cards on the oat-beige band, with the bag, the
+// rate, what the feed helps with, and two buttons.
 export async function ProductCards({ lang }: { lang: Lang }) {
   const t = DICT[lang];
+  const h = HOME_TEXT[lang];
   const { products } = await getCatalog();
   return (
-    <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-      {products.map((p) => {
-        const c = CARD[p.id];
-        const chip = p.kind === "mat" ? p.specs[1]?.value : p.specs[0]?.value;
+    <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
+      {products.map((p, i) => {
         const message = `${t.order.msg}\n• ${p.name[lang]} — ${formatRs(p.price)} / ${p.unit[lang]}`;
         return (
-          <article key={p.id} className={`flex flex-col rounded-[2rem] p-5 sm:p-6 ${c.bg}`}>
-            <div className="flex items-start justify-between gap-3">
-              <span className={`rounded-full px-3 py-0.5 text-sm font-bold ${c.tag}`}>{p.purpose[lang]}</span>
-              {chip && (
-                <span className="latin shrink-0 rounded-full border-[1.5px] border-current px-2.5 py-1.5 text-xs font-black uppercase opacity-85">
-                  {chip}
-                </span>
+          <li
+            key={p.id}
+            className="rise lift flex flex-col rounded-[1.5rem] bg-white p-3.5 shadow-[0_14px_30px_-22px_rgba(0,0,0,0.35)]"
+            style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
+          >
+            <Link
+              href={`/${lang}/products/${p.id}`}
+              className="relative grid h-52 place-items-center overflow-hidden rounded-[1.1rem] bg-[radial-gradient(70%_70%_at_50%_60%,#fff_0%,var(--color-cc-cream)_100%)]"
+            >
+              {i === 0 && (
+                <span className="absolute right-2.5 top-2.5 rounded-full bg-cc-green px-2.5 text-[11px] font-semibold text-white ur-tight">{h.products.best}</span>
               )}
-            </div>
-            <h3 className="mt-2 text-3xl font-black tracking-[-0.03em] [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.8] [html[lang=ur]_&]:tracking-normal">
-              <Link href={`/${lang}/products/${p.id}`} className="rounded-lg hover:underline hover:decoration-2 hover:underline-offset-8">
-                {p.name[lang]}
-              </Link>
-            </h3>
-            <Link href={`/${lang}/products/${p.id}`} tabIndex={-1} aria-hidden className="relative my-2 flex h-64 items-end justify-center">
-              <span className="absolute bottom-1 h-6 w-3/5 rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_0_0/0.45),transparent)]" />
+              {p.kg && <span className="latin absolute left-2.5 top-2.5 rounded-full bg-cc-yellow px-2.5 py-0.5 text-[11px] font-bold text-cc-green">{p.kg} KG</span>}
               {p.photo ? (
-                <Image src={p.photo} alt="" width={900} height={1024} sizes="(min-width: 768px) 30vw, 80vw" className="relative h-[17rem] w-auto translate-y-3 object-contain" />
+                <Image src={p.photo} alt={p.name[lang]} width={900} height={1024} sizes="200px" className="h-48 w-auto object-contain transition-transform duration-500 hover:scale-105" />
               ) : (
-                <ProductArt product={p} className="relative h-56 w-auto" />
+                <ProductArt product={p} className="h-40 w-auto text-cc-green" />
               )}
             </Link>
-            <div className="mt-auto flex items-end justify-between gap-3 pt-2">
-              <p className={`latin text-5xl font-black leading-none tracking-[-0.05em] ${c.price}`}>{formatRs(p.price)}</p>
-              <p className="text-sm opacity-80">
-                {t.products.per} {p.unit[lang]}
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <h3 className="text-lg font-bold text-cc-green [html[lang=ur]_&]:leading-[1.9]">
+                <Link href={`/${lang}/products/${p.id}`}>{p.name[lang]}</Link>
+              </h3>
+              <p className="shrink-0">
+                <span className="latin text-xl font-extrabold text-cc-green">{formatRs(p.price)}</span>
+                <span className="text-xs text-cc-muted"> / {p.unit[lang]}</span>
               </p>
             </div>
-            <div className="mt-5 grid grid-cols-[1fr_1.3fr] gap-2">
+            {(h.gains[p.id] ?? []).length > 0 && (
+              <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                {h.gains[p.id].map((g) => (
+                  <li key={g} className="rounded-full bg-cc-mint px-2.5 text-xs font-semibold text-cc-green ur-tight">
+                    {g}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="mt-auto grid grid-cols-2 gap-2 pt-3">
               <Link
                 href={`/${lang}/products/${p.id}`}
-                className={`flex h-12 items-center justify-center rounded-xl border-[1.5px] px-2 text-[15px] font-bold transition-colors ${c.ghost}`}
+                className="grid h-11 place-items-center rounded-full border-[1.5px] border-cc-green text-sm font-bold text-cc-green transition-colors hover:bg-cc-mint"
               >
                 {t.products.details}
               </Link>
@@ -80,15 +65,15 @@ export async function ProductCards({ lang }: { lang: Lang }) {
                 href={whatsappLink(message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex h-12 items-center justify-center gap-2 rounded-xl px-2 text-[15px] font-bold transition-colors ${c.solid}`}
+                className="flex h-11 items-center justify-center gap-1.5 rounded-full bg-cc-green text-sm font-bold text-white transition-colors hover:bg-cc-green-2"
               >
-                <WhatsAppIcon className="size-5 shrink-0" />
-                {t.order.cta}
+                <WhatsAppIcon className="size-4" />
+                {h.products.order}
               </a>
             </div>
-          </article>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

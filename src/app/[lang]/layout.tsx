@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Montserrat, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Poppins, Noto_Nastaliq_Urdu } from "next/font/google";
 import { DICT, LANGS, dirOf, isLang } from "@/lib/site";
 import { getCatalog } from "@/lib/catalog";
 import { CatalogProvider } from "@/components/CatalogProvider";
+import { MobileToolbar } from "@/components/MobileToolbar";
 import "../globals.css";
 
-// Montserrat: the geometric heavy sans the SA Dairies wordmark is set in.
-const montserrat = Montserrat({
+// Poppins: the clean geometric sans of the 2026 redesign (CowCare / Milko look).
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -60,10 +62,11 @@ export default async function LangLayout({
     <html
       lang={lang}
       dir={dirOf(lang)}
-      className={`${montserrat.variable} ${nastaliq.variable}`}
+      className={`${poppins.variable} ${nastaliq.variable}`}
     >
-      <body className="min-h-dvh bg-paper antialiased">
+      <body className="min-h-dvh bg-paper pb-[calc(4.25rem+env(safe-area-inset-bottom))] antialiased lg:pb-0 print:pb-0">
         <CatalogProvider value={catalog}>{children}</CatalogProvider>
+        <MobileToolbar lang={lang} />
       </body>
     </html>
   );

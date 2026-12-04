@@ -5,6 +5,7 @@ import { isLang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { FeedBalancer } from "@/components/tools/FeedBalancer";
+import { ProfitCalculator } from "@/components/tools/ProfitCalculator";
 import { FeedCalculator } from "@/components/tools/FeedCalculator";
 import { MatCalculator } from "@/components/tools/MatCalculator";
 import { MilkCalculator } from "@/components/tools/MilkCalculator";
@@ -26,6 +27,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ lang: st
   const t = TOOLS_TEXT[lang];
   const jump = [
     { id: "balance", label: t.balance.title },
+    { id: "profit", label: t.profit.title },
     { id: "feed", label: t.feed.title },
     { id: "mats", label: t.mat.title },
     { id: "milk", label: t.milk.title },
@@ -60,6 +62,7 @@ export default async function ToolsPage({ params }: { params: Promise<{ lang: st
         </div>
         <main className="mx-auto max-w-6xl px-3 pb-10 pt-2 sm:px-6">
           <FeedBalancer lang={lang} />
+          <ProfitCalculator lang={lang} />
           <FeedCalculator lang={lang} />
           <MatCalculator lang={lang} />
           <MilkCalculator lang={lang} />

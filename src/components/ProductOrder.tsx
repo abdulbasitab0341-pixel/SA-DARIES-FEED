@@ -48,7 +48,7 @@ export function ProductOrder({ lang, id }: { lang: Lang; id: string }) {
         </div>
       </div>
 
-      <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-white/15 bg-green-deep/95 px-4 py-3 backdrop-blur-sm lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+      <div className="no-print fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 border-t border-white/15 bg-green-deep/95 px-4 py-3 backdrop-blur-sm lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
         <div className="mx-auto flex max-w-6xl items-center gap-4">
           <div className="text-white">
             <p className="text-xs text-white/70">
