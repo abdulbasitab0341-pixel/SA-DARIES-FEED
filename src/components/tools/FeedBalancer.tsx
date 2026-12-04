@@ -3,27 +3,26 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { whatsappLink, type Lang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
-import { FEEDS, analyze, feedById, leastCost, requirement, type Row } from "@/lib/nutrition";
+import { analyze, leastCost, requirement, type Row } from "@/lib/nutrition";
+import { useCatalog } from "../CatalogProvider";
 import { MinusIcon, WhatsAppIcon } from "../Icons";
 import { inputClass, num } from "./ui";
 
 // Feed balancing, ported from abtrader.pk/balancing: daily need from body
 // weight, milk and fat; a ration of forages and concentrates checked against
 // it; and a least-cost finder over the ingredients the farmer has added.
+// Feed values, prices and ready formulas come from the admin page (Supabase).
 
+// price "" = use today's price from the catalogue; anything typed overrides it.
 type Line = { id: string; kg: string; price: string };
 type State = { bw: string; milk: string; fat: string; rows: Line[] };
 
-const KEY = "sa-balance-v1";
+const KEY = "sa-balance-v2";
 const START: State = {
   bw: "550",
   milk: "20",
   fat: "4",
-  rows: ["berseem", "silage", "toori", "chokar", "makai", "sarso-khal", "soybean-meal"].map((id) => ({
-    id,
-    kg: "",
-    price: String(feedById(id)?.price ?? ""),
-  })),
+  rows: ["berseem", "silage", "toori", "chokar", "makai", "sarso-khal", "soybean-meal"].map((id) => ({ id, kg: "", price: "" })),
 };
 
 const nf = (v: number, d = 1) => v.toLocaleString("en-PK", { maximumFractionDigits: d });
@@ -39,17 +38,22 @@ const status = (have: number, need: number, kind: "near" | "min"): Status => {
 export function FeedBalancer({ lang }: { lang: Lang }) {
   const t = TOOLS_TEXT[lang].balance;
   const c = TOOLS_TEXT[lang].common;
-  const [s, setS] = useState<State>(START);
+  const { feeds, formulas } = useCatalog();
+  const feedById = (id: string) => feeds.find((f) => f.id === id);
+  const [stored, setS] = useState<State>(START);
   const [note, setNote] = useState<{ text: string; warn: boolean } | null>(null);
   const addId = useId();
+  const formulaId = useId();
 
   // Keep the farmer's ration between visits.
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null") as State | null;
-      if (saved && Array.isArray(saved.rows)) setS({ ...saved, rows: saved.rows.filter((r) => feedById(r.id)) });
+      if (saved && Array.isArray(saved.rows)) setS(saved);
     } catch {}
   }, []);
+  // Drop rows whose feed was removed or is waiting for values.
+  const s = { ...stored, rows: stored.rows.filter((r) => feedById(r.id) && !feedById(r.id)!.soon) };
   const update = (next: State) => {
     setS(next);
     try {
@@ -58,18 +62,31 @@ export function FeedBalancer({ lang }: { lang: Lang }) {
   };
   const setRow = (i: number, patch: Partial<Line>) =>
     update({ ...s, rows: s.rows.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
+  const priceOf = (r: Line) => (r.price !== "" ? num(r.price) : feedById(r.id)!.price);
 
   const req = useMemo(() => requirement({ bw: num(s.bw), milk: num(s.milk), fat: num(s.fat) }), [s.bw, s.milk, s.fat]);
   const full = (r: Line): Row => {
     const f = feedById(r.id)!;
-    return { id: r.id, kg: num(r.kg), dm: f.dm, cp: f.cp, tdn: f.tdn, ndf: f.ndf, price: num(r.price), forage: f.forage };
+    return { id: r.id, kg: num(r.kg), dm: f.dm, cp: f.cp, tdn: f.tdn, ndf: f.ndf, price: priceOf(r), forage: f.forage };
   };
   const a = analyze(s.rows.map(full), req);
   const milk = num(s.milk);
 
   const used = new Set(s.rows.map((r) => r.id));
-  const free = FEEDS.filter((f) => !used.has(f.id) && !f.soon);
-  const soon = FEEDS.filter((f) => f.soon);
+  const free = feeds.filter((f) => !used.has(f.id) && !f.soon);
+  const soon = feeds.filter((f) => f.soon);
+
+  const loadFormula = (id: string) => {
+    const f = formulas.find((x) => x.id === id);
+    if (!f) return;
+    update({
+      bw: String(f.bw),
+      milk: String(f.milk),
+      fat: String(f.fat),
+      rows: f.rows.filter((r) => feedById(r.id)).map((r) => ({ id: r.id, kg: String(r.kg), price: "" })),
+    });
+    setNote(null);
+  };
 
   const findCheapest = () => {
     const cands = s.rows.map(full).filter((x) => x.dm > 0 && x.tdn > 0 && x.price > 0);
@@ -145,6 +162,26 @@ export function FeedBalancer({ lang }: { lang: Lang }) {
           {/* 2 — ration */}
           <div className="grid content-start gap-4">
             <StepTitle n={2} text={t.step2} />
+            {formulas.length > 0 && (
+              <div>
+                <label htmlFor={formulaId} className="block text-sm font-semibold text-st-variant ur-tight">
+                  {t.formulas}
+                </label>
+                <select
+                  id={formulaId}
+                  value=""
+                  onChange={(e) => loadFormula(e.target.value)}
+                  className="mt-1.5 h-12 w-full rounded-2xl border border-st-outline-v bg-st-primary-fixed px-3 font-semibold text-st-primary focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary"
+                >
+                  <option value="">{t.pick}</option>
+                  {formulas.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name[lang]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <p className="-mt-2 text-sm text-st-variant ur-tight">{t.ration}</p>
             <ul className="grid gap-2.5">
               {s.rows.map((r, i) => {
@@ -168,7 +205,7 @@ export function FeedBalancer({ lang }: { lang: Lang }) {
                     </div>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       <MiniField label="kg" value={r.kg} onChange={(v) => setRow(i, { kg: v })} placeholder="0" />
-                      <MiniField label={t.price} value={r.price} onChange={(v) => setRow(i, { price: v })} />
+                      <MiniField label={t.price} value={r.price !== "" ? r.price : String(f.price)} onChange={(v) => setRow(i, { price: v })} />
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-st-highest">
                       <div className="h-full rounded-full bg-st-primary-c transition-[width] duration-500" style={{ width: `${share}%` }} />
@@ -188,7 +225,7 @@ export function FeedBalancer({ lang }: { lang: Lang }) {
                 onChange={(e) => {
                   if (!e.target.value) return;
                   const f = feedById(e.target.value)!;
-                  update({ ...s, rows: [...s.rows, { id: f.id, kg: "", price: String(f.price) }] });
+                  update({ ...s, rows: [...s.rows, { id: f.id, kg: "", price: "" }] });
                 }}
                 className="mt-1.5 h-12 w-full rounded-2xl border border-st-outline-v bg-white px-3 font-semibold text-st-on focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary"
               >

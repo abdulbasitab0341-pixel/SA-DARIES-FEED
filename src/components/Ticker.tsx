@@ -1,11 +1,13 @@
-import { DICT, PRODUCTS, formatRs, type Lang } from "@/lib/site";
+import { DICT, formatRs, type Lang } from "@/lib/site";
+import { getCatalog } from "@/lib/catalog";
 import { Wave } from "./Logo";
 
 // Orange rate board that runs across the page, like the stripe on the SA wall.
-export function Ticker({ lang }: { lang: Lang }) {
+export async function Ticker({ lang }: { lang: Lang }) {
   const t = DICT[lang];
+  const { products } = await getCatalog();
   const items = [
-    ...PRODUCTS.map((p) => ({ k: p.id, a: p.name[lang], b: `${formatRs(p.price)} / ${p.unit[lang]}` })),
+    ...products.map((p) => ({ k: p.id, a: p.name[lang], b: `${formatRs(p.price)} / ${p.unit[lang]}` })),
     { k: "delivery", a: t.why.items[3].t, b: t.why.items[3].d },
     { k: "wa", a: t.whatsappCta, b: "0321-3751175" },
   ];

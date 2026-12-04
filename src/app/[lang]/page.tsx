@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BUSINESS, DICT, PRODUCTS, isLang } from "@/lib/site";
+import { BUSINESS, DICT, isLang } from "@/lib/site";
+import { getCatalog } from "@/lib/catalog";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { OrderSlip } from "@/components/OrderSlip";
 import { ProductCards } from "@/components/ProductCards";
@@ -20,6 +21,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   if (!isLang(lang)) notFound();
   const t = DICT[lang];
   const tools = TOOLS_TEXT[lang];
+  const feed = (await getCatalog()).products[0];
 
   const clips = [
     { src: "/media/feeding.mp4", poster: "/media/posters/feeding.jpg", title: t.videos.clips[0] },
@@ -63,7 +65,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </div>
               {/* Phones: the bori drops into the hero as the page opens. */}
               <div className="mt-4 flex justify-center lg:hidden">
-                <BoriDrop product={PRODUCTS[0]} alt={PRODUCTS[0].name[lang]} priority className="h-72" />
+                <BoriDrop product={feed} alt={feed.name[lang]} priority className="h-72" />
               </div>
               <p className="mt-6 max-w-[46ch] text-lg text-white/80">{t.hero.lead}</p>
               <a href={`tel:${BUSINESS.phoneTel}`} className="group mt-9 inline-flex items-center gap-4 rounded-2xl">

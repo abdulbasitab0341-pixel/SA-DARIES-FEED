@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Montserrat, Noto_Nastaliq_Urdu } from "next/font/google";
 import { DICT, LANGS, dirOf, isLang } from "@/lib/site";
+import { getCatalog } from "@/lib/catalog";
+import { CatalogProvider } from "@/components/CatalogProvider";
 import "../globals.css";
 
 // Montserrat: the geometric heavy sans the SA Dairies wordmark is set in.
@@ -53,13 +55,16 @@ export default async function LangLayout({
 }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
+  const catalog = await getCatalog();
   return (
     <html
       lang={lang}
       dir={dirOf(lang)}
       className={`${montserrat.variable} ${nastaliq.variable}`}
     >
-      <body className="min-h-dvh bg-paper antialiased">{children}</body>
+      <body className="min-h-dvh bg-paper antialiased">
+        <CatalogProvider value={catalog}>{children}</CatalogProvider>
+      </body>
     </html>
   );
 }

@@ -1,35 +1,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BUSINESS, PRODUCTS, formatRs, whatsappLink, type Lang } from "@/lib/site";
+import { BUSINESS, formatRs, type Product, whatsappLink, type Lang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { MinusIcon, PlusIcon, PrintIcon, WhatsAppIcon } from "../Icons";
 import { Logo } from "../Logo";
 import { Segmented, inputClass, num } from "./ui";
+import { useCatalog } from "../CatalogProvider";
 
 type Line = { key: number; item: string; name: string; qty: string; rate: string };
 
 let nextKey = 1;
-function newLine(item = PRODUCTS[0].id): Line {
-  const p = PRODUCTS.find((x) => x.id === item);
+function newLine(products: Product[], item = products[0].id): Line {
+  const p = products.find((x) => x.id === item);
   return { key: nextKey++, item, name: "", qty: "1", rate: p ? String(p.price) : "" };
 }
 
 export function BillMaker({ lang }: { lang: Lang }) {
   const t = TOOLS_TEXT[lang];
   const b = t.bill;
+  const { products } = useCatalog();
   const [customer, setCustomer] = useState("");
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
   const [type, setType] = useState<"cash" | "credit">("cash");
-  const [lines, setLines] = useState<Line[]>(() => [newLine()]);
+  const [lines, setLines] = useState<Line[]>(() => [newLine(products)]);
   const [paid, setPaid] = useState("");
 
   // Today's date, set on the client so the static page never ships a stale one.
   useEffect(() => setDate(new Date().toISOString().slice(0, 10)), []);
 
   const itemName = (l: Line) =>
-    l.item === "custom" ? l.name.trim() || b.custom : PRODUCTS.find((p) => p.id === l.item)!.name[lang];
+    l.item === "custom" ? l.name.trim() || b.custom : products.find((p) => p.id === l.item)!.name[lang];
   const amount = (l: Line) => num(l.qty) * num(l.rate);
   const total = lines.reduce((s, l) => s + amount(l), 0);
   const received = type === "cash" && paid === "" ? total : num(paid);
@@ -41,7 +43,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
         if (l.key !== key) return l;
         const next = { ...l, ...patch };
         if (patch.item && patch.item !== "custom") {
-          next.rate = String(PRODUCTS.find((p) => p.id === patch.item)!.price);
+          next.rate = String(products.find((p) => p.id === patch.item)!.price);
         }
         return next;
       }),
@@ -104,7 +106,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
                     onChange={(e) => update(l.key, { item: e.target.value })}
                     className="h-12 w-full rounded-xl border border-st-outline-v bg-white px-3 font-semibold text-st-on focus:border-st-primary focus:outline-none focus:ring-2 focus:ring-st-primary"
                   >
-                    {PRODUCTS.map((p) => (
+                    {products.map((p) => (
                       <option key={p.id} value={p.id}>
                         {p.name[lang]}
                       </option>
@@ -149,7 +151,7 @@ export function BillMaker({ lang }: { lang: Lang }) {
           </ul>
           <button
             type="button"
-            onClick={() => setLines((ls) => [...ls, newLine()])}
+            onClick={() => setLines((ls) => [...ls, newLine(products)])}
             className="flex h-12 items-center justify-center gap-2 rounded-xl border-[1.5px] border-dashed border-st-outline font-bold text-st-on hover:border-st-primary"
           >
             <PlusIcon className="size-5" />

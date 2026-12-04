@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BUSINESS, DICT, PRODUCTS, formatRs, isLang, whatsappLink } from "@/lib/site";
+import { BUSINESS, DICT, formatRs, isLang, whatsappLink } from "@/lib/site";
+import { getCatalog } from "@/lib/catalog";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { PrintButton } from "@/components/PrintButton";
 import { WhatsAppIcon } from "@/components/Icons";
@@ -21,10 +22,11 @@ export default async function RatesPage({ params }: { params: Promise<{ lang: st
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = DICT[lang];
+  const { products } = await getCatalog();
 
   const shareText = [
     t.rates.shareText,
-    ...PRODUCTS.map((p) => `• ${p.name[lang]}: ${formatRs(p.price)} / ${p.unit[lang]}`),
+    ...products.map((p) => `• ${p.name[lang]}: ${formatRs(p.price)} / ${p.unit[lang]}`),
     `${t.contact.phone}: ${BUSINESS.phoneDisplay}`,
     "https://sadairiesandfeed.com",
   ].join("\n");
@@ -51,7 +53,7 @@ export default async function RatesPage({ params }: { params: Promise<{ lang: st
             </tr>
           </thead>
           <tbody>
-            {PRODUCTS.map((p) => (
+            {products.map((p) => (
               <tr key={p.id} className="border-b border-line">
                 <th scope="row" className="py-5 text-start">
                   <span className="block text-lg font-extrabold text-ink">{p.name[lang]}</span>

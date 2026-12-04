@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BUSINESS, DICT, PRODUCTS, formatRs, isLang, productById, whatsappLink } from "@/lib/site";
+import { BUSINESS, DICT, PRODUCTS, formatRs, isLang, whatsappLink } from "@/lib/site";
+import { getCatalog } from "@/lib/catalog";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { BoriDrop } from "@/components/BoriDrop";
 import { ProductOrder } from "@/components/ProductOrder";
@@ -19,7 +20,8 @@ type Params = Promise<{ lang: string; id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang, id } = await params;
-  const p = productById(id);
+  const { products } = await getCatalog();
+  const p = products.find((x) => x.id === id);
   if (!isLang(lang) || !p) return {};
   return {
     title: p.name[lang],
@@ -32,7 +34,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 // in, spec numbers at display size, order bar pinned to the bottom on phones.
 export default async function ProductPage({ params }: { params: Params }) {
   const { lang, id } = await params;
-  const p = productById(id);
+  const { products } = await getCatalog();
+  const p = products.find((x) => x.id === id);
   if (!isLang(lang) || !p) notFound();
   const t = DICT[lang];
 
@@ -41,7 +44,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     ...(p.kg ? [{ value: formatRs(Math.round((p.price / p.kg) * 10) / 10), label: t.product.perKg }] : []),
   ];
   const ring = `${t.product.ring} · ${BUSINESS.phoneDisplay} · `;
-  const others = PRODUCTS.filter((x) => x.id !== p.id);
+  const others = products.filter((x) => x.id !== p.id);
 
   return (
     <>

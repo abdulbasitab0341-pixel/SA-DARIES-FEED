@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { PRODUCTS, formatRs, whatsappLink, type Lang } from "@/lib/site";
+import { formatRs, whatsappLink, type Lang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { WhatsAppIcon } from "../Icons";
 import { EmptyResult, NumberField, ResultRow, ToolFrame, num } from "./ui";
+import { useCatalog } from "../CatalogProvider";
 
 const MAT_L = 6.5;
 const MAT_W = 4;
-const MAT = PRODUCTS.find((p) => p.kind === "mat")!;
 
 function plan(length: number, width: number) {
   // Try both orientations and keep the one that needs fewer mats.
@@ -19,6 +19,7 @@ function plan(length: number, width: number) {
 
 export function MatCalculator({ lang }: { lang: Lang }) {
   const t = TOOLS_TEXT[lang];
+  const MAT = useCatalog().products.find((p) => p.kind === "mat")!;
   const [length, setLength] = useState("");
   const [width, setWidth] = useState("");
   const L = num(length);

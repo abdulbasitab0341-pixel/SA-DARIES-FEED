@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DICT, PRODUCTS, formatRs, whatsappLink, type Lang } from "@/lib/site";
+import { DICT, formatRs, whatsappLink, type Lang } from "@/lib/site";
+import { getCatalog } from "@/lib/catalog";
 import { ProductArt } from "./ProductArt";
 import { WhatsAppIcon } from "./Icons";
 
@@ -30,11 +31,12 @@ const CARD: Record<string, { bg: string; tag: string; price: string; ghost: stri
   },
 };
 
-export function ProductCards({ lang }: { lang: Lang }) {
+export async function ProductCards({ lang }: { lang: Lang }) {
   const t = DICT[lang];
+  const { products } = await getCatalog();
   return (
     <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-      {PRODUCTS.map((p) => {
+      {products.map((p) => {
         const c = CARD[p.id];
         const chip = p.kind === "mat" ? p.specs[1]?.value : p.specs[0]?.value;
         const message = `${t.order.msg}\n• ${p.name[lang]} — ${formatRs(p.price)} / ${p.unit[lang]}`;

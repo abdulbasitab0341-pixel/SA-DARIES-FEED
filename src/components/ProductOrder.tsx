@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { DICT, PRODUCTS, formatRs, whatsappLink, type Lang } from "@/lib/site";
+import { DICT, formatRs, whatsappLink, type Lang } from "@/lib/site";
 import { MinusIcon, PlusIcon, WhatsAppIcon } from "./Icons";
+import { useCatalog } from "./CatalogProvider";
 
 // Quantity stepper + total for one product. On phones the total and the
 // WhatsApp button sit in a bar fixed to the bottom of the screen.
 export function ProductOrder({ lang, id }: { lang: Lang; id: string }) {
   const t = DICT[lang];
-  const p = PRODUCTS.find((x) => x.id === id)!;
+  const p = useCatalog().products.find((x) => x.id === id)!;
   const [qty, setQty] = useState(1);
   const total = qty * p.price;
   const message = [

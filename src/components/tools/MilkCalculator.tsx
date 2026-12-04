@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { PRODUCTS, formatRs, type Lang } from "@/lib/site";
+import { formatRs, type Lang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { EmptyResult, NumberField, ToolFrame, num } from "./ui";
+import { useCatalog } from "../CatalogProvider";
 
-const FEED = PRODUCTS.find((p) => p.id === "dairy-feed")!;
 const BAG_KG = 40;
 
 export function MilkCalculator({ lang }: { lang: Lang }) {
   const t = TOOLS_TEXT[lang];
+  const FEED = useCatalog().products.find((p) => p.id === "dairy-feed")!;
   const [animals, setAnimals] = useState("");
   const [litres, setLitres] = useState("");
   const [rate, setRate] = useState("");

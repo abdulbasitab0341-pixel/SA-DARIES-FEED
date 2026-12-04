@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { PRODUCTS, formatRs, whatsappLink, type Lang } from "@/lib/site";
+import { formatRs, whatsappLink, type Lang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { WhatsAppIcon } from "../Icons";
 import { EmptyResult, NumberField, ResultRow, Segmented, ToolFrame, num } from "./ui";
+import { useCatalog } from "../CatalogProvider";
 
 const BAG_KG = 40;
-const FEEDS = PRODUCTS.filter((p) => p.kind === "bag");
 
 export function FeedCalculator({ lang }: { lang: Lang }) {
   const t = TOOLS_TEXT[lang];
+  const FEEDS = useCatalog().products.filter((p) => p.kind === "bag");
   const [productId, setProductId] = useState(FEEDS[0].id);
   const [animals, setAnimals] = useState("");
   const [kg, setKg] = useState("");

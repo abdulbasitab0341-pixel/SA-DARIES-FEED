@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { jakarta } from "@/lib/fonts";
 import { isLang } from "@/lib/site";
 import { TOOLS_TEXT } from "@/lib/tools-text";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -9,15 +9,6 @@ import { FeedCalculator } from "@/components/tools/FeedCalculator";
 import { MatCalculator } from "@/components/tools/MatCalculator";
 import { MilkCalculator } from "@/components/tools/MilkCalculator";
 import { BillMaker } from "@/components/tools/BillMaker";
-
-// The tools use the Google Stitch "Custom Ration" look: Plus Jakarta Sans,
-// deep green primary, white cards on a pale blue-white surface.
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
 
 export async function generateMetadata({
   params,

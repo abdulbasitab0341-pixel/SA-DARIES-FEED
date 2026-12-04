@@ -4,23 +4,24 @@ import { useId, useMemo, useState } from "react";
 import {
   BUSINESS,
   DICT,
-  PRODUCTS,
   formatRs,
   whatsappLink,
   type Lang,
 } from "@/lib/site";
 import { MinusIcon, PlusIcon, WhatsAppIcon } from "./Icons";
+import { useCatalog } from "./CatalogProvider";
 
 const MAX_QTY = 999;
 
 export function OrderSlip({ lang }: { lang: Lang }) {
   const t = DICT[lang].slip;
+  const { products } = useCatalog();
   const uid = useId();
   const [qty, setQty] = useState<Record<string, number>>({});
   const [name, setName] = useState("");
   const [area, setArea] = useState("");
 
-  const lines = PRODUCTS.filter((p) => (qty[p.id] ?? 0) > 0);
+  const lines = products.filter((p) => (qty[p.id] ?? 0) > 0);
   const total = useMemo(
     () => lines.reduce((sum, p) => sum + p.price * (qty[p.id] ?? 0), 0),
     [lines, qty],
@@ -58,7 +59,7 @@ export function OrderSlip({ lang }: { lang: Lang }) {
         </div>
 
         <ul className="divide-y divide-sand">
-          {PRODUCTS.map((p) => {
+          {products.map((p) => {
             const q = qty[p.id] ?? 0;
             const inputId = `${uid}-${p.id}`;
             return (
