@@ -5,6 +5,7 @@ import { BUSINESS, DICT, PRODUCTS, formatRs, isLang, whatsappLink } from "@/lib/
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { PrintButton } from "@/components/PrintButton";
 import { WhatsAppIcon } from "@/components/Icons";
+import { Ticker } from "@/components/Ticker";
 
 export async function generateMetadata({
   params,
@@ -31,13 +32,17 @@ export default async function RatesPage({ params }: { params: Promise<{ lang: st
   return (
     <>
       <SiteHeader lang={lang} path="/rates" />
-      <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
-        <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl [html[lang=ur]_&]:leading-[1.7]">
-          {t.rates.title}
-        </h1>
-        <p className="mt-3 max-w-[56ch] text-muted">{t.rates.lead}</p>
-
-        <table className="mt-10 w-full border-collapse text-start">
+      <div className="bg-ink text-white">
+        <div className="mx-auto max-w-3xl px-4 pb-14 pt-14 sm:px-6 lg:pt-20">
+          <h1 className="text-5xl font-black tracking-[-0.04em] sm:text-7xl [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.5] [html[lang=ur]_&]:tracking-normal">
+            {t.rates.title}
+          </h1>
+          <p className="mt-4 max-w-[56ch] text-lg text-white/75">{t.rates.lead}</p>
+        </div>
+      </div>
+      <Ticker lang={lang} />
+      <main className="mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6">
+        <table className="mt-6 w-full border-collapse text-start">
           <thead>
             <tr className="border-b-2 border-ink text-sm text-muted">
               <th scope="col" className="py-3 text-start font-semibold">{t.rates.item}</th>
@@ -55,7 +60,7 @@ export default async function RatesPage({ params }: { params: Promise<{ lang: st
                   </span>
                 </th>
                 <td className="py-5 text-muted">{p.unit[lang]}</td>
-                <td className="latin py-5 text-end text-2xl font-extrabold tracking-tight text-ink">
+                <td className="latin py-6 text-end text-3xl font-black tracking-[-0.03em] text-ink sm:text-4xl">
                   {formatRs(p.price)}
                 </td>
               </tr>

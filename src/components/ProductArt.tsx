@@ -100,12 +100,12 @@ function MatArt({ className }: { className?: string }) {
       <g clipPath="url(#matclip)">{studs}</g>
       <path d="M164 182 L164 196" stroke="#f2781c" strokeWidth="2.4" />
       <path d="M159 182h10M159 196h10" stroke="#f2781c" strokeWidth="2.4" />
-      <text x="168" y="216" textAnchor="middle" fontSize="11" fontWeight="800" fill="#131313" fontFamily="Montserrat, ui-sans-serif, system-ui">
+      <text x="168" y="216" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor" fontFamily="Montserrat, ui-sans-serif, system-ui">
         44–46 mm
       </text>
       <path d="M48 62 L190 62" stroke="#f2781c" strokeWidth="2.4" />
       <path d="M48 57v10M190 57v10" stroke="#f2781c" strokeWidth="2.4" />
-      <text x="119" y="52" textAnchor="middle" fontSize="11" fontWeight="800" fill="#131313" fontFamily="Montserrat, ui-sans-serif, system-ui">
+      <text x="119" y="52" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor" fontFamily="Montserrat, ui-sans-serif, system-ui">
         6.5 × 4 ft
       </text>
     </svg>

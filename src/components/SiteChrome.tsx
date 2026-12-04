@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BUSINESS, DICT, whatsappLink, type Lang } from "@/lib/site";
+import { TOOLS_TEXT } from "@/lib/tools-text";
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "./Icons";
 import { Logo } from "./Logo";
 
@@ -21,6 +22,9 @@ export function SiteHeader({ lang, path = "" }: { lang: Lang; path?: string }) {
           </Link>
           <Link href={`/${lang}/rates`} className={navLink}>
             {t.nav.rates}
+          </Link>
+          <Link href={`/${lang}/tools`} className={navLink}>
+            {TOOLS_TEXT[lang].nav}
           </Link>
           <Link href={`/${lang}#contact`} className={navLink}>
             {t.nav.contact}
@@ -52,6 +56,9 @@ export function SiteHeader({ lang, path = "" }: { lang: Lang; path?: string }) {
         </Link>
         <Link href={`/${lang}/rates`} className={navLink}>
           {t.nav.rates}
+        </Link>
+        <Link href={`/${lang}/tools`} className={navLink}>
+          {TOOLS_TEXT[lang].nav}
         </Link>
         <Link href={`/${lang}#contact`} className={navLink}>
           {t.nav.contact}
@@ -107,6 +114,13 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           </div>
         </dl>
       </div>
+      <p
+        aria-hidden
+        dir="ltr"
+        className="outline-type latin select-none overflow-hidden whitespace-nowrap px-4 text-center text-[19vw] font-black leading-[0.85] tracking-[-0.06em] lg:text-[15rem]"
+      >
+        SA Dairies
+      </p>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
           <Logo tone="light" className="text-[13px]" />

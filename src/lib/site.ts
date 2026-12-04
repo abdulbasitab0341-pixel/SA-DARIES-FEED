@@ -137,6 +137,16 @@ const ur = {
     title: "فارم سے، آپ کے لیے",
     lead: "ہماری فیڈ، ہماری مل اور وہ فارم جہاں یہ استعمال ہوتی ہے۔",
     play: "ویڈیو چلائیں",
+    clips: ["فیڈ کا وقت", "ہماری فیڈ مل", "ایس اے فیڈ کی کہانی", "فارمر کی زبانی", "فارم سے مل تک"],
+  },
+  order: {
+    cta: "واٹس ایپ پر آرڈر",
+    msg: "السلام علیکم، مجھے یہ چاہیے:",
+  },
+  toolsBand: {
+    title: "حساب خود لگائیں",
+    lead: "فیڈ، کاؤ میٹ، دودھ کی آمدنی اور بل — سب ایک جگہ، مفت۔",
+    open: "ٹولز کھولیں",
   },
   contact: {
     title: "رابطہ کریں",
@@ -212,6 +222,16 @@ const en: typeof ur = {
     title: "From the farm, for you",
     lead: "Our feed, our mill, and the farms where it does its work.",
     play: "Play video",
+    clips: ["Feeding time", "At our feed mill", "The SA Feed story", "A farmer's word", "From the farm to the mill"],
+  },
+  order: {
+    cta: "Order on WhatsApp",
+    msg: "Assalam o Alaikum, I would like:",
+  },
+  toolsBand: {
+    title: "Do the maths yourself",
+    lead: "Feed, cow mats, milk income and bills — all in one place, free.",
+    open: "Open the tools",
   },
   contact: {
     title: "Get in touch",
