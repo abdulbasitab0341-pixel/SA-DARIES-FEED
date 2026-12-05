@@ -18,6 +18,7 @@ export function SiteHeader({ lang, path = "" }: { lang: Lang; path?: string }) {
     { href: `/${lang}/order`, label: h.menu.order },
     { href: `/${lang}/rates`, label: t.nav.rates },
     { href: `/${lang}/tools`, label: TOOLS_TEXT[lang].nav },
+    { href: `/${lang}/bill`, label: TOOLS_TEXT[lang].bill.title },
     { href: `/${lang}#contact`, label: t.nav.contact },
   ];
   return (

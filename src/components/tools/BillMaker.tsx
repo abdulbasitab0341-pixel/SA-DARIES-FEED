@@ -16,7 +16,8 @@ function newLine(products: Product[], item = products[0].id): Line {
   return { key: nextKey++, item, name: "", qty: "1", rate: p ? String(p.price) : "" };
 }
 
-export function BillMaker({ lang }: { lang: Lang }) {
+// `bare`: on the Bill page the banner already shows the title, so skip it here.
+export function BillMaker({ lang, bare = false }: { lang: Lang; bare?: boolean }) {
   const t = TOOLS_TEXT[lang];
   const b = t.bill;
   const { products } = useCatalog();
@@ -74,11 +75,15 @@ export function BillMaker({ lang }: { lang: Lang }) {
   const waTarget = phone.replace(/\D/g, "").replace(/^0/, "92");
 
   return (
-    <section id="bill" className="my-6 scroll-mt-28 rounded-[1.5rem] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(17,28,45,0.18)] sm:p-8 lg:my-8">
-      <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-st-on [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.8] [html[lang=ur]_&]:tracking-normal">{b.title}</h2>
-      <p className="mt-1 max-w-[48ch] text-st-variant">{b.lead}</p>
+    <section id="bill" className={`${bare ? "" : "my-6 lg:my-8 "}scroll-mt-28 rounded-[1.5rem] bg-white p-5 shadow-[0_8px_30px_-12px_rgba(17,28,45,0.18)] sm:p-8`}>
+      {!bare && (
+        <>
+          <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-st-on [html[lang=ur]_&]:font-bold [html[lang=ur]_&]:leading-[1.8] [html[lang=ur]_&]:tracking-normal">{b.title}</h2>
+          <p className="mt-1 max-w-[48ch] text-st-variant">{b.lead}</p>
+        </>
+      )}
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+      <div className={`${bare ? "" : "mt-6 "}grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12`}>
         {/* Form */}
         <div className="grid content-start gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
