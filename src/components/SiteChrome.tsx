@@ -25,7 +25,7 @@ export function SiteHeader({ lang, path = "" }: { lang: Lang; path?: string }) {
     <header className="no-print sticky top-0 z-30 bg-cc-cream/85 backdrop-blur-md">
       <div className="relative mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6 md:h-[4.5rem]">
         <Link href={`/${lang}`} className="rounded-lg" aria-label={BUSINESS.name}>
-          <Logo className="text-[14px] md:text-[16px]" />
+          <Logo priority className="h-10 md:h-11" />
         </Link>
 
         <nav className="ms-auto hidden items-center gap-1 rounded-full bg-white/70 p-1 text-[15px] md:flex">
@@ -113,7 +113,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       </p>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
-          <Logo tone="light" className="text-[13px]" />
+          <span className="rounded-2xl bg-white px-4 py-3">
+            <Logo full className="h-14" />
+          </span>
           <p className="latin text-sm text-white/55">
             © {new Date().getFullYear()} {BUSINESS.name} ·{" "}
             <span className="font-[family-name:var(--font-urdu)]">{t.footer.rights}</span>

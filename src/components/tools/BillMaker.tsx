@@ -177,7 +177,7 @@ export function BillMaker({ lang, bare = false }: { lang: Lang; bare?: boolean }
           <article id="bill-sheet" className="rounded-2xl border border-st-outline-v bg-white p-6 shadow-[0_18px_40px_-18px_rgba(19,19,19,0.25)]">
             <header className="flex items-start justify-between gap-4 border-b-2 border-st-primary pb-4">
               <div>
-                <Logo className="text-[14px]" />
+                <Logo className="h-11" />
                 <p className="latin mt-2 text-sm text-st-variant">{BUSINESS.phoneDisplay}</p>
               </div>
               <div className="text-end">

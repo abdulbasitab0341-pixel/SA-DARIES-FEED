@@ -1,6 +1,6 @@
-// SA Dairies wordmark rebuilt in code from the owner's logo:
-// heavy "SA", "Dairies", the orange double wave, and "Dairies & Feeds".
+import Image from "next/image";
 
+// The orange double wave, drawn in code (used by the ticker).
 export function Wave({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 40" className={className} aria-hidden>
@@ -19,31 +19,19 @@ export function Wave({ className }: { className?: string }) {
   );
 }
 
-export function Logo({
-  tone = "dark",
-  className = "",
-  compact = false,
-}: {
-  tone?: "dark" | "light";
-  className?: string;
-  compact?: boolean;
-}) {
-  const ink = tone === "dark" ? "text-ink" : "text-white";
+// The owner's original logo, cut from public/brand/logo-original.jpg with
+// its background made see-through. `full` adds the line
+// "Quality Feed, Healthy Herds". Set the height with className (e.g. h-10).
+export function Logo({ className = "h-10", full = false, priority = false }: { className?: string; full?: boolean; priority?: boolean }) {
   return (
-    <span
-      dir="ltr"
-      className={`latin inline-grid grid-cols-[auto_auto] items-end gap-x-1.5 leading-none ${ink} ${className}`}
-      aria-label="SA Dairies — Dairies & Feeds"
-      role="img"
-    >
-      <span className="text-[1.9em] font-black tracking-[-0.06em]">SA</span>
-      <span className="pb-[0.12em] text-[1.25em] font-extrabold tracking-[-0.02em]">Dairies</span>
-      <Wave className="-mt-[0.15em] h-[0.75em] w-[2.3em]" />
-      {!compact && (
-        <span className="-mt-[0.1em] self-start text-[0.62em] font-bold tracking-[0.01em]">
-          Dairies &amp; Feeds
-        </span>
-      )}
-    </span>
+    <Image
+      src={full ? "/brand/logo-full.png" : "/brand/logo.png"}
+      alt="SA Dairies — Dairies & Feeds"
+      width={600}
+      height={full ? 236 : 191}
+      priority={priority}
+      sizes="300px"
+      className={`w-auto ${className}`}
+    />
   );
 }
